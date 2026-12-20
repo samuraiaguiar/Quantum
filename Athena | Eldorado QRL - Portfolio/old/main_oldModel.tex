@@ -1,0 +1,651 @@
+\documentclass[aps,floatfix,superscriptaddress,twocolumn,tightenlines,amsmath,amssymb,nofootinbib,10pt,longbibliography,prl]{revtex4-2}
+
+% ===== EXTRA PACKAGES =====
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[mathscr]{euscript}
+\usepackage{graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amsthm}
+\usepackage{psfrag}
+\usepackage{ifsym}
+\usepackage{dsfont}
+\usepackage{enumerate}
+\usepackage{amsfonts}
+\usepackage{multirow}
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=red, citecolor=blue}
+\usepackage[sort&compress]{natbib}
+\usepackage[separate-uncertainty=true]{siunitx}
+\usepackage{comment}
+\usepackage[normalem]{ulem}
+\usepackage[sc,osf]{mathpazo}\linespread{1.05}
+\usepackage{bm}
+\usepackage{bbm}
+\usepackage{xr}\externaldocument[main-]{main}
+\usepackage[most]{tcolorbox}
+
+
+\newtheorem{theorem}{Theorem}
+
+% ===== MACROS =====
+\newcommand{\bra}[1] {\langle #1 |}
+\newcommand{\ket}[1] {| #1 \rangle}
+\newcommand{\changed}[1]{\textcolor{red}{ #1}}
+\newcommand{\todo}[1]{\textbf{\textcolor{blue}{ #1}}}
+\newcommand{\new}[1]{\textcolor{brown}{ #1}}
+\newcommand{\fref}[1]{Fig.~\ref{#1}}
+\newcommand{\id}{\mathds{1}}
+
+\newcommand{\sam}[1]{\textcolor{blue}{[SB: {#1}]}}
+\newcommand{\critic}[1]{\textcolor{red}{[\textbf{REVIEW:} {#1}]}}
+\newcommand{\fernando}[1]{{\color{green!50!black} [FC: #1]}}
+\newcommand{\mateus}[1]{{\color{blue!90!black} [MC: #1]}}
+\newcommand{\victor}[1]{{\color{blue!50!blue} [VB: #1]}}
+
+% ===== Sets ====== 
+\def\ZZ{\mathbbm{Z}}
+\def\RR{\mathbbm{R}}
+\def\CC{\mathbbm{C}}
+\def\R{\mathbbm{R}}
+\def\FF{\mathbbm{F}}
+\def\NN{\mathbbm{N}}
+\def\EE{\mathbbm{E}}
+\def\AA{\mathcal{A}}
+\def\ee{\epsilon}
+\def\II{\mathcal{I}}
+\def\SS{\mathcal{S}}
+\def\XX{\mathcal{X}}
+\def\MM{\mathcal{M}}
+\def\op{\mathrm{op}}
+\def\aux{\textrm{aux}}
+\def\1{\mathbf{1}}
+\def\0{\mathbf{0}}
+\def\o{\mathbb{O}}
+
+\def\minimize{\textrm{minimize}}
+\def\st{\textrm{subject to }}
+
+\DeclareMathOperator*{\maximize}{Maximize}
+
+\def\H{\mathcal{H}}
+\def\Acal{\mathcal{A}}
+\def\Fou{\mathcal{F}}
+\def\Id{\mathbbm{1}}
+\def\I{\mathbbm{I}}
+\def\spacedot{\,\cdot\,}
+\def\p{\mathbf{p}}
+\def\P{\mathcal{P}}
+\def\ci{\perp\!\!\!\perp}
+
+% For the orthogonal sum
+\newcommand{\operp}{\ensuremath{\text{\textcircled{$\perp$}}}}
+
+% Operators
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\const}{const}
+\DeclareMathOperator{\Circ}{Circ}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\minarg}{minarg}
+\DeclareMathOperator{\sign}{sgn}
+
+%%%%%%%%%%%%%%%%%%%
+
+\def\b{\mathbf{b}}
+\def\c{\mathbf{c}}
+\def\d{\mathbf{d}}
+\def\e{\mathbf{e}}
+\def\t{\mathbf{t}}
+\def\u{\mathbf{u}}
+\def\p{\mathbf{p}}
+\def\h{\mathbf{h}}
+\def\q{\mathbf{q}}
+\def\w{\mathbf{w}}
+\def\x{\mathbf{x}}
+\def\y{\mathbf{y}}
+\def\z{\mathbf{z}}
+\def\bxi{\bm{\xi}}
+\def\bzeta{\bm{\zeta}}
+\def\CC{\mathcal{C}}
+\def\CD{\mathcal{D}}
+\def\CP{\mathcal{P}}
+
+\begin{document}
+
+\title{A Hybrid Quantum--Classical Policy Network for Reinforcement-Learning Portfolio Optimization}
+
+\author{Mateus}
+\affiliation{Instituto de Pesquisas Eldorado}
+
+\author{Victor L. Beltran}
+\affiliation{Instituto de Ciência e Tecnologia Itaú}
+
+\author{Erhon}
+\affiliation{Instituto de Pesquisas Eldorado}
+
+\author{Fernando}
+\affiliation{Instituto de Pesquisas Eldorado}
+
+\author{Antonio }
+\affiliation{Instituto de Ciência e Tecnologia Itaú}
+
+\author{Samuraí Brito}
+\affiliation{Instituto de Ciência e Tecnologia Itaú}
+
+%\href{mailto:jose.scursulim@itau-unibanco.com.br}{jose.scursulim@itau-unibanco.com.br}
+% \href{mailto:victor.beltran@itau-unibanco.com.br}{victor.beltran@itau-unibanco.com.br}
+% \href{mailto:gabriel.langeloh@itau-unibanco.com.br}{gabriel.langeloh@itau-unibanco.com.br}
+% \href{mailto:samurai.brito@itau-unibanco.com.br}{samurai.brito@itau-unibanco.com.br}
+
+
+\twocolumngrid
+% ===== INTERNAL SCIENTIFIC REVIEW: REMOVE BEFORE SUBMISSION =====
+\begin{tcolorbox}[enhanced,breakable,title={\textbf{SB REVIEW --- Critical points to discuss before manuscript revision}},colback=magenta!3,colframe=magenta!70!black,boxrule=0.8pt,arc=1mm,left=2mm,right=2mm,top=1.5mm,bottom=1.5mm,before skip=6pt,after skip=6pt]
+\small
+\textbf{Critical points}
+\begin{enumerate}
+\item \textbf{Refine the nomenclature.} Reconsider the scenario names. For example: EI3 – Standard (S), Classical Adapted EI3 (CA-EI3), Quantum Adapted EI3 (QA-EI3). The ablation analysis was performed by removing the linear layer from CA-EI3.
+\item \textbf{DQN Architecture figures.} I think we can reduce this to one or two figures.
+\item \textbf{Primary claim.} Keep the main claim as an empirical comparison of latent-block parameterizations under the reported dataset and protocol; do not conflate architectural characterization with quantum advantage, parameter efficiency, regularization, or a causal quantum mechanism.
+\item \textbf{Classical--quantum comparability.} The campaigns are not seed-paired, and the latent blocks differ in parameter count and function class. State exactly what is controlled and what is not.
+\item \textbf{Register-width confounding.} In the $Q\in\{2,4,8\}$ sweep, the pseudorandom stream changes with $Q$. Width and initialization stream are confounded; agreement across campaigns does not establish width invariance or equivalence.
+\item \textbf{Statistical interpretation.} A non-significant Kruskal--Wallis result does not establish equivalence or indistinguishability. Recompute $H$, $p$, and $\varepsilon^2$ from run-level outputs and state the effect-size formula.
+\item \textbf{Central classical--quantum comparison.} The largest reported separation---higher observed mean final value and lower dispersion for the tested quantum configuration---needs an explicit between-model inferential analysis. Separate descriptive from statistical evidence.
+\item \textbf{Meaning of lower dispersion.} Exact statevector expectation values remove finite-measurement sampling from the quantum readout, but do not show that residual dispersion is caused only by initialization or by a quantum regularization mechanism.
+\item \textbf{Evaluation protocol.} The 2020 environment is used for periodic validation and online learning is enabled during evaluation. Explain what information is used, what is updated, whether model selection depends on 2020, and use ``evaluation window'' rather than ``held-out test set'' where appropriate.
+\item \textbf{Independence/reproducibility.} The manuscript calls the 20 runs independent while describing a single pseudorandom stream consumed sequentially. Document all stochastic sources and reproducibility assumptions.
+\item \textbf{Policy-similarity claim.} Similar portfolio-value trajectories do not demonstrate that learned policies are the same up to scale. Quantify action/allocation similarity or restrict the interpretation.
+\item \textbf{Parameter efficiency.} Fewer trainable quantum-block parameters do not by themselves establish parameter, sample, or representational efficiency.
+\item \textbf{Residual removal.} Claims that the residual caused the latent block to be ignored, or that its removal makes optimization harder, require an explicit ablation.
+\item \textbf{External validity.} Evidence comes from one market period and one main testbed. Matched seeds and multiple market windows would materially strengthen causal and generalization claims.
+\end{enumerate}
+\textbf{Questions that must be answered or better explained}
+\begin{enumerate}
+\item What is the single primary research question and primary endpoint?
+\item Which random quantities differ across the 20 runs: initialization, minibatch sampling/order, action noise, optimizer state, environment randomness, online updates, or other sources?
+\item Why is the seed a function of $Q$? Can $Q=2,4,8$ be rerun using the same seed set?
+\item Are the 20 individual final portfolio values available for every configuration, and do they reproduce all reported means, SDs, CVs, Kruskal--Wallis statistics, $p$ values, and effect sizes?
+\item Which definition of $\varepsilon^2$ was used?
+\item What inferential comparison will be used for the main classical-versus-quantum result, with which effect size and uncertainty interval?
+\item Was the 2020 evaluation window used for hyperparameter tuning, architecture selection, early stopping, checkpoint selection, or another model-selection decision?
+\item What exactly is updated during online learning in the 2020 evaluation episode, and how often?
+\item Are transaction costs applied identically to every reported portfolio value and benchmark?
+\item Is the classical latent block exactly the architecture described in the body and figure (activation order, affine map, width, parameter count)?
+\item Does same protocol mean identical hyperparameters only, or also identical seed sets and stochastic realizations?
+\item Is there run-level evidence that the policies themselves are similar, or only visual similarity in portfolio-value trajectories?
+\item What resource metric, if any, supports discussion of parameter or computational efficiency?
+\item Are all curves in the final classical benchmark figure produced with comparable datasets, evaluation rules, transaction costs, run counts, and model-selection procedures?
+\item Which claims are demonstrated findings, which are descriptive observations, and which are hypotheses for future mechanistic investigation?
+\end{enumerate}
+\textbf{Evidence standard.} Separate each major statement into: \emph{observed result} $\rightarrow$ \emph{statistical evidence} $\rightarrow$ \emph{interpretation} $\rightarrow$ \emph{mechanistic hypothesis}.
+\end{tcolorbox}
+% ===== END INTERNAL SCIENTIFIC REVIEW =====
+
+\date{\today}
+\onecolumngrid
+\begin{abstract}
+Hybrid quantum--classical models provide a practical setting for studying parameterized quantum circuits inside otherwise classical learning pipelines. We investigate a specific architectural question in reinforcement learning for portfolio allocation: how does the empirical behaviour of a policy change when one latent block is absent, instantiated classically, or implemented as a variational quantum circuit? Starting from the EI$3$ policy available in RLPortfolio, we construct a common scaffold and evaluate each configuration over 20 training runs. The quantum configurations are evaluated with exact statevector expectation values. Under the experimental protocol used here, the tested quantum configurations attain higher mean final portfolio values and lower run-to-run dispersion than the tested classical configurations. In the register-width experiment, the reported final-value distributions for 2, 4, and 8 qubits are not separated by the Kruskal--Wallis test ($H(2)=2.13$, $p=0.345$). Because register width and pseudorandom stream are confounded in that sweep, and because the classical and quantum campaigns are not seed-paired, these results are interpreted as an empirical characterization of the tested architectures rather than evidence of quantum advantage or of a uniquely quantum mechanism.
+\end{abstract}
+\maketitle
+
+% =====================================================================
+\section{Introduction}
+\label{sec:introduction}
+% Quantum machine learning (QML) investigates how quantum information processing can be incorporated into learning algorithms, including hybrid approaches in which parameterized quantum circuits (PQCs) are optimized together with classical components~\cite{Biamonte2017Quantummachinelear,Benedetti2019Parameterizedquant,Cerezo2021Variationalquantum}. PQCs provide a flexible interface for this setting because classical data can be encoded into a quantum state, processed by a trainable variational circuit, and returned to a classical pipeline through measured expectation values. At the same time, the broader QML literature cautions against interpreting the use of a quantum model, parameter-count reductions, or performance on a small benchmark as evidence of practical quantum advantage. Trainability, data encoding, classical simulability, baseline selection, and evaluation methodology remain central to such comparisons~\cite{Schuld2021Effectofdataencodi,Huang2021Powerofdatainquant,Tang2022Dequantizingalgori,McClean2018Barrenplateausinqu}
+%Finance provides a concrete domain in which hybrid quantum methods are being investigated across distinct problem classes. In predictive modelling, Thakkar et al. studied quantum and quantum-inspired methods for churn prediction and credit-risk assessment, reporting task-specific improvements and, for the tested quantum neural networks, predictive performance comparable to classical models with fewer trainable parameters~\cite{Thakkar2024FinancialForecasting}. Portfolio construction has also been studied as a quantum optimization problem. Scursulim et al. formulated a multiclass portfolio-optimization model using a Dicke-state VQE ansatz that restricts the search to states satisfying diversification constraints and reported improved convergence and solution-quality metrics relative to the alternative ansatzes tested~\cite{Scursulim2026MulticlassPortfolio}. 
+%These examples motivate the use of trainable quantum models in financial applications, but they address supervised prediction and combinatorial optimization rather than the sequential decision problem considered here.
+\critic{Introduction was rewritten. Read all the text and check the references.}
+
+Quantum machine learning (QML) spans a broad family of models in which quantum information processing is used for learning, including hybrid variational approaches based on parameterized quantum circuits~\cite{Biamonte2017Quantummachinelear, Benedetti2019Parameterizedquant, Cerezo2021Variationalquantum}. At the same time, access to data, classical simulability, and the choice of baseline can determine whether apparent QML gains survive careful comparison~\cite{Huang2021Powerofdatainquant}.
+
+Parameterized quantum circuits provide a trainable interface between classical data and quantum states, but the functions accessible to such models depend on both the encoding and the variational circuit~\cite{Benedetti2019Parameterizedquant, Schuld2021Effectofdataencodi}. Circuit architecture also affects expressibility and trainability, so architectural choices should be treated as part of the model definition rather than as neutral implementation details~\cite{Sim2019ExpressibilityandE,Holmes2022ConnectingAnsatzEx}. The presence of a quantum component, a smaller parameter count, or improved performance on a finite benchmark is not by itself evidence of quantum advantage. Data access, effective model capacity, classical simulability, trainability, and the strength of classical baselines can materially change such comparisons~\cite{Huang2021Powerofdatainquant,Haug2021CapacityQuantumGeometry,Tang2022Dequantizingalgori,Shin2024Dequantizingquantu,GilFuster2024Understandingquant}. Trainability, data encoding, classical simulability, baseline selection, and evaluation methodology remain central to such comparisons~\cite{Schuld2021Effectofdataencodi,Huang2021Powerofdatainquant,Tang2022Dequantizingalgori,McClean2018Barrenplateausinqu}
+
+Quantum-computing research in finance spans optimization, machine learning, simulation, and related workflows, but the maturity and evidence base differ substantially across applications~\cite{Orus2019QuantumFinance,Herman2023QuantumFinance}. Recent financial QML studies include hybrid/quantum predictive modelling~\cite{Thakkar2024FinancialForecasting} and variational quantum portfolio optimization~\cite{Scursulim2026MulticlassPortfolio}; these address different learning and optimization settings from the sequential RL problem studied here.
+
+%Quantum reinforcement learning (QRL) extends the hybrid variational paradigm to sequential decision making. Variational quantum circuits have been investigated as value-function approximators and policy models in RL. Chen et al. integrated variational quantum circuits into deep Q-learning~\cite{Chen2020VariationalQuantumCi}; Jerbi et al. introduced parametrized quantum policies and demonstrated them on standard benchmark environments while also proving separations for specially constructed learning problems under computational assumptions~\cite{Jerbi2021ParametrizedQuantumP}; Skolik et al. studied variational quantum deep Q-learning agents~\cite{Skolik2022QuantumagentsintheGy}; and Sequeira et al. investigated policy gradients implemented with variational quantum circuits~\cite{Sequeira2023Policygradientsusing}.Collectively, these studies establish that PQCs can be trained within RL pipelines, but they do not establish a generic practical advantage for QRL. %Recent benchmarking work emphasizes that statistical uncertainty, sample complexity, model selection, and the choice of classical baselines can materially affect claims of outperformance~\cite{Meyer2025BenchmarkingQuantumR}.
+Quantum reinforcement learning extends the hybrid variational paradigm to sequential decision making. Variational quantum circuits have been explored both as value-function approximators and as parameterized policies~\cite{Chen2020VariationalQuantumCi,Jerbi2021ParametrizedQuantumP,Skolik2022QuantumagentsintheGy,Sequeira2023Policygradientsusing}. Recent benchmarking studies, however, emphasize that practical QRL comparisons require careful control of classical baselines, sample complexity, stochastic variability, and statistical uncertainty~\cite{Meyer2025BenchmarkingQuantumR,Kruse2025BenchmarkingQuantumRL}. Collectively, these studies establish the feasibility of training PQC-based value functions and policies in RL environments~\cite{Chen2020VariationalQuantumCi, Jerbi2021ParametrizedQuantumP, Skolik2022QuantumagentsintheGy,Sequeira2023Policygradientsusing}. Broader surveys and recent benchmarks, however, do not support treating those demonstrations as evidence of a generic practical QRL advantage~\cite{Meyer2022SurveyQuantumRL,Kaldari2025QRLReview,Meyer2025BenchmarkingQuantumR,Kruse2025BenchmarkingQuantumRL}. Recent QRL benchmarking work emphasizes that conclusions of outperformance can depend on statistical uncertainty, sample complexity, hyperparameter/model selection, and the classical comparator~\cite{Meyer2025BenchmarkingQuantumR,Kruse2025BenchmarkingQuantumRL}. Robustness studies further motivate treating sensitivity to perturbations and training conditions as an empirical question rather than an intrinsic property of the quantum policy~\cite{Skolik2023Robustnessofquantumr}.
+Accordingly, in this paper ``quantum'' denotes the parameterization of one component of the policy network rather than a claim of quantum advantage. A recent preprint applies variational QRL directly to dynamic portfolio optimization and reports competitive risk-adjusted performance for quantum analogues of DDPG and DQN~\cite{Gurgul2026QRLPortfolio}. Because that study uses different architectures and evaluation choices, it is treated here as closely related contemporary work rather than direct evidence for the latent-block comparison performed in this study.
+
+Portfolio management is a useful setting in which to study this distinction. The portfolio-RL literature is broad but methodologically heterogeneous, with recent reviews documenting substantial variation in datasets, reward definitions, baselines, and evaluation protocols~\cite{Rezaei2025DRLPortfolioReview,Rout2026RLPortfolioReview}. Moreover, large-scale empirical evidence shows that sophisticated DRL policies do not uniformly outperform simple allocation rules once transaction costs and dataset variation are considered~\cite{Kruthof2025CanDRLBeat1N}. Unlike static portfolio construction, sequential portfolio management repeatedly maps evolving market observations and previous allocations into new portfolio weights. Jiang et al. formulated this problem using deep reinforcement learning and introduced the EIIE architecture for portfolio selection~\cite{jiang2017deepreinforcementlearningframework}. RLPortfolio provides an open reinforcement-learning framework for financial portfolio optimization and implements policy architectures derived from this line of work, including the EI$3$ policy used as the starting point of the present study~\cite{RLportfolio}.
+%The sequential setting also introduces an important experimental difficulty: training outcomes can vary across random initializations. Consequently, a comparison based on one classical trajectory and one quantum trajectory would not be sufficient to distinguish an architectural difference from run-to-run variation.
+RL performance estimates can vary materially across random seeds, implementation choices, and evaluation protocols, making repeated runs and uncertainty-aware reporting essential for model comparison~\cite{Henderson2018DRLMatters,Agarwal2021StatisticalPrecipice,Patterson2024EmpiricalDesign}. This issue is particularly important here because the scientific question concerns differences between two policy parameterizations rather than the best single observed trajectory. This concern is well established in deep-RL evaluation: performance estimates can be sensitive to random seeds, implementation choices, and the statistical treatment of a limited number of runs, motivating distributional reporting and explicit uncertainty quantification~\cite{Henderson2018DRLMatters,Agarwal2021StatisticalPrecipice,Patterson2024EmpiricalDesign}.
+
+This work therefore asks a deliberately narrower question than whether quantum reinforcement learning provides an advantage for portfolio optimization: \emph{how does the empirical behaviour of an RL portfolio policy change when a single latent block is absent, instantiated as a classical dense transformation, or implemented as a variational quantum circuit while the surrounding architecture is kept fixed?} Starting from EI3, we construct a common scaffold that creates an interchangeable latent representation and then evaluate the three block configurations under the reported training protocol. Each configuration is characterized over repeated training runs, and the quantum experiments use exact statevector expectation values. Because the circuits are small and classically simulated, the experiments are not designed to demonstrate computational speedup, hardware advantage, or end-to-end resource advantage.
+
+The experimental design follows four stages. First, we characterize the EI$3$ baseline in three training configurations to establish its observed performance and run-to-run dispersion before modifying the architecture (Section~\ref{subsec:res-baseline})\sam{Section ref is wrong?}. Second, we reformulate EI$3$ to create a latent interface and evaluate the resulting scaffold with the latent block removed (Section~\ref{subsec:res-scaffold})\sam{Section ref is wrong?}. Third, we instantiate that block classically and examine the tested classical widths (Section~\ref{subsec:res-classical-width})\sam{Section ref is wrong?}. Fourth, we replace the same block with a variational quantum circuit, examine register widths from two to eight qubits (Section~\ref{subsec:res-qubit-width}), and report the matched-width classical--quantum comparison (Section~\ref{subsec:res-headtohead}).
+
+The contributions are therefore methodological and empirical: (i) a hybridization-ready reformulation of EI$3$ with a common interface for absent, classical, and quantum latent blocks; (ii) a repeated-run protocol that characterizes RL outcomes as distributions rather than isolated trajectories; (iii) an empirical comparison of the three latent-block configurations under the implemented testbed; and (iv) a quantum-register-width study over \num{2}--\num{8} qubits. The reported experiments are interpreted as a characterization of these architectures under the specified dataset, training protocol, and statevector-simulation regime. They do not establish quantum computational advantage or identify a uniquely quantum mechanism for any observed difference.
+
+% =====================================================================
+
+\section{Background and related work}
+\label{sec:background}
+
+\subsection{Portfolio optimisation as a reinforcement-learning problem}
+\label{subsec:bg-portfolio}
+
+In the formulation of Jiang et al.~\cite{jiang2017deepreinforcementlearningframework}, capital allocation is cast as a deterministic policy that maps a window of recent price history to a weight vector on the simplex. The state is a tensor of price-derived features across assets and time; the action is the target allocation; and the reward is the logarithmic growth of portfolio value net of transaction costs, so that the objective optimised by policy gradient is the cumulative log-return of the episode.
+
+The architecture underpinning this formulation is the Ensemble of Identical Independent Evaluators (EIIE). Each asset is scored by a weight-sharing network applied independently along the asset axis, and the scores are normalised into an allocation. Weight sharing has two consequences that matter here: the evaluation of an asset does not depend on its index within the universe, and the network generalises across universes of different cardinality. Two further mechanisms are inherited by all models in this paper --- the feedback of the previous weight vector, which allows the agent to price the cost of rebalancing, and convolutions along the temporal axis, which compress each asset's history into a compact representation. EI3~\cite{RLportfolio} extends EIIE with a three-headed convolutional block that aggregates short-, medium- and long-term temporal structure, and was evaluated on Brazilian equities, which makes it the natural baseline for the present testbed.
+
+\subsection{Parameterised quantum circuits as trainable layers}
+\label{subsec:bg-pqc}
+
+%The quantum component studied in this work is a parameterised quantum circuit (PQC) used as a trainable latent layer. 
+\sam{The quantum component studied here is a parameterised quantum circuit used as a trainable latent layer. PQCs are flexible variational models whose accessible function class, effective capacity, and optimization landscape depend on encoding and circuit architecture~\cite{Benedetti2019Parameterizedquant,Schuld2021Effectofdataencodi,Haug2021CapacityQuantumGeometry}. Expressibility and trainability need not improve together: highly expressive ansatzes can exhibit smaller gradients and barren-plateau behaviour under particular conditions~\cite{Sim2019ExpressibilityandE,Holmes2022ConnectingAnsatzEx,Larocca2025BarrenPlateaus}}
+A PQC layer requires three ingredients that are directly relevant to the architecture developed below: a map from classical features to a quantum state, a parameterised unitary, and a measurement that returns classical values to the surrounding network~\cite{Benedetti2019Parameterizedquant,Cerezo2021Variationalquantum}.
+
+\mateus{Given a latent dimension $n_{qubits}$, the classical network first outputs a vector $x\in\mathbb{R}^{n_{qubits}}$. In QEI3, the entries of this vector are mapped, without rescaling, to an $n_{qubits}$-qubit register through a data re-uploading circuit~\cite{PerezSalinas2020DataReuploading}: each of its $L$ layers applies $R_Y(x_i)$, followed by trainable $R_Y(w_i)$ and $R_Z(w'_i)$ rotations, to every qubit $i$, and then a linear chain of CNOT gates between neighbouring qubits, so that the input is encoded again in every layer. The circuit is then read out through the local expectation values $\langle Z_i\rangle$, producing an $n_{qubits}$-dimensional real vector that is consumed by the classical decision head.}
+
+%This input--output structure is central to the comparison in this paper. 
+\sam{This input--output structure is central to the comparison because data encoding and measurement determine which classical features enter the circuit and which quantum observables are exposed to the downstream network~\cite{Schuld2021Effectofdataencodi}. Matching the classical and quantum interfaces therefore controls input/output dimensionality and range, but it does not equate the two blocks' function classes or effective capacities~\cite{Haug2021CapacityQuantumGeometry}.} Each local Pauli-$Z$ expectation value lies in $[-1,1]$, so the quantum block has a bounded $n$-dimensional output. 
+%The classical counterpart is therefore constructed with the same latent width and a bounded $\tanh$ output, reducing differences in the interfaces presented to the downstream network. 
+\sam{The classical counterpart is constructed with the same latent width and a bounded $\tanh$ output so that both blocks expose vectors of the same dimension and range to the downstream network. This is an interface-matching choice, not a capacity-matching argument: equal width and codomain do not imply equal effective dimension, expressibility, or optimization geometry~\cite{Haug2021CapacityQuantumGeometry,Holmes2022ConnectingAnsatzEx}.} Matching input and output dimensions does not make the classical and quantum blocks equivalent in expressive capacity; it provides a common architectural location at which their empirical behavior can be compared.
+
+\sam{Across all experiments, we employ the RealAmplitudes ansatz with full entanglement and a single repetition. This ansatz choice defines one specific point in the broader design space of parameterized circuits. Prior work shows that expressibility, entangling structure, and trainability depend on ansatz design~\cite{Sim2019ExpressibilityandE,Holmes2022ConnectingAnsatzEx}; accordingly, the present experiments characterize this circuit family rather than PQC policies in general. This yields $2n$ trainable parameters for an $n$-qubit circuit, while the number of CNOT gates scales as $\binom{n}{2}$. We emphasize that we make no claim that this ansatz or entanglement pattern is optimal for the portfolio task.}
+
+
+% The experiments use RealAmplitudes with one repetition and full entanglement. Under this specification, the circuit contains $2Q$ trainable variational parameters. The logical full-entanglement pattern contains $\binom{Q}{2}$ CNOTs, giving one, six, and twenty-eight CNOTs for the $Q=2$, $4$, and $8$ configurations evaluated here. These circuit specifications are reported to make the implemented latent block reproducible; no claim is made that this ansatz or entanglement pattern is optimal for the portfolio task.
+
+% Quantum machine learning (QML) studies how quantum information processing can be used within learning algorithms, ranging from fault-tolerant quantum algorithms to near-term hybrid models based on parameterized quantum circuits (PQCs)~\cite{Biamonte2017Quantummachinelear,Benedetti2019Parameterizedquant,Cerezo2021Variationalquantum}. For the latter, a quantum circuit acts as a trainable function approximator embedded in an otherwise classical learning pipeline. This paradigm has motivated results on quantum feature spaces~\cite{Schuld2019QuantumMachineLear,Havlek2019Supervisedlearning}, quantum neural networks~\cite{Abbas2021Thepowerofquantumn}, and the role of data encoding in determining the functions accessible to variational models~\cite{Schuld2021Effectofdataencodi}. At the same time, the QML literature makes clear that expressive quantum models are not by themselves evidence of a practical quantum advantage: trainability, data access, fair classical baselines, and classical simulability can determine whether an apparent advantage survives careful comparison~\cite{Huang2021Powerofdatainquant,Tang2022Dequantizingalgori,McClean2018Barrenplateausinqu}.
+
+% Financial applications provide a concrete setting in which several quantum-computing paradigms are being explored, including optimization, stochastic modelling, and machine learning~\cite{Orus2019QuantumFinance,Herman2023QuantumFinance}. In QML, Thakkar et al. studied two banking applications: determinantal-point-process-based feature selection for churn prediction and quantum neural networks for credit-risk assessment, reporting task-specific improvements or comparable predictive performance with fewer trainable parameters under their experimental settings~\cite{Thakkar2024FinancialForecasting}. Portfolio construction has also been investigated through variational and combinatorial quantum optimization rather than RL. QAOA-based formulations have been demonstrated on Brazilian-market examples~\cite{Canabarro2022QuantumFinance}, and real-device studies have examined practical workflows and limitations for small portfolio instances~\cite{Buonaiuto2023Portfolio}. More recently, Scursulim et al. formulated multiclass portfolio optimization with a parameterized Dicke-state VQE ansatz that encodes diversification constraints in the state preparation and reported improved convergence and solution-quality metrics relative to the alternative ansatzes tested, without claiming asymptotic quantum speedup~\cite{Scursulim2026MulticlassPortfolio}. These works establish a broader quantum-finance context for the present study, while addressing problems that are methodologically distinct from sequential portfolio control with QRL.
+
+% % Quantum reinforcement learning (QRL) brings these questions into the sequential decision-making setting. In variational QRL, PQCs have been used as trainable approximators for value functions and policies. Early demonstrations showed that variational circuits can be integrated into deep-RL pipelines~\cite{Chen2020VariationalQuantumCi}; subsequent work developed parametrized quantum policies~\cite{Jerbi2021ParametrizedQuantumP}, variational deep Q-learning agents~\cite{Skolik2022QuantumagentsintheGy}, and policy-gradient formulations~\cite{Sequeira2023Policygradientsusing}. These studies show that variational quantum models can be trained on standard benchmark environments and that, for specially constructed problem families, theoretical separations from restricted classical learners can be obtained. They do not, however, establish a generic practical advantage for variational QRL. In particular, architectural and hyperparameter choices can dominate parameter-count comparisons~\cite{Skolik2022QuantumagentsintheGy}, and recent benchmarking work has shown that conclusions of quantum outperformance can change materially when statistical uncertainty and sample complexity are treated explicitly~\cite{Meyer2025BenchmarkingQuantumR}. We therefore use ``quantum'' here to identify the parameterization of one component of the policy, not as a claim of quantum advantage.
+
+% % Portfolio management is a useful testbed for this distinction. Unlike a static allocation problem, sequential portfolio optimization requires a policy to repeatedly map evolving market observations and previous allocations into new portfolio weights while accounting for the consequences of rebalancing. Deep reinforcement learning provides a natural formulation of this problem~\cite{jiang2017deepreinforcementlearningframework}, and RLPortfolio provides an open implementation of this family of environments and policy-gradient agents~\cite{RLportfolio}. Yet RL also introduces a methodological difficulty that is particularly important for hybrid quantum--classical comparisons: training outcomes can vary substantially across random initializations. A difference between one quantum run and one classical run therefore does not identify an architectural effect.
+
+% % This work addresses a deliberately narrower question than whether QRL provides a quantum advantage for portfolio optimization: \emph{what changes in the behavior of an RL portfolio agent when a single latent block of its policy network is replaced by a PQC, while the remainder of the learning system is held fixed?} The distinction is important. Our experiments use exact statevector expectation values and small circuits that are classically simulable; consequently, they cannot demonstrate computational speedup, hardware advantage, or end-to-end resource advantage. Instead, the goal is to compare the empirical behavior of alternative latent-block parameterizations under a common experimental scaffold and to characterize the distribution of outcomes across independent training runs.
+
+% % To make that comparison as controlled and transparent as possible, we impose three experimental commitments. First, the quantum and classical agents differ only in the latent block and share the same feature extractor, interfaces, decision head, reward, environment, data split, and training procedure. Second, each configuration is characterized by a distribution over independent training runs rather than by a single trajectory. Third, the quantum block is evaluated using exact statevector expectation values throughout the experiments considered in this article.
+
+% % Starting from the EI$3$ convolutional policy available in RLPortfolio~\cite{RLportfolio}, itself descended from the EIIE formulation of Jiang et al.~\cite{jiang2017deepreinforcementlearningframework}, we construct a scaffold with an interchangeable latent representation. We compare three cases: no latent layer, a classical dense latent layer, and a PQC latent layer with matched input/output width. We then vary classical width and quantum register width to examine how the observed behavior changes with the scale of the latent representation.
+
+% % The contribution is therefore methodological and empirical rather than a claim of quantum superiority. We provide (i) a hybridization-ready reformulation of EI$3$ with an interchangeable latent block; (ii) a repeated-run protocol that reports distributions of RL outcomes rather than isolated trajectories; (iii) a comparison of absent, classical, and variational-quantum latent blocks under the implemented protocol; and (iv) a quantum-register-width study. The most pronounced descriptive difference in the reported experiments is a reduction in run-to-run dispersion for the quantum configurations. We do not attribute this difference to a specific quantum mechanism because the present experiments do not isolate such a mechanism.
+
+% % \subsection{Quantum and hybrid reinforcement learning}
+% % \label{subsec:bg-qrl}
+
+% % Variational quantum circuits have been investigated as function approximators in reinforcement learning, including parameterized quantum policies and quantum models used within value-based methods~\cite{Jerbi2021ParametrizedQuantumP,Skolik2022QuantumagentsintheGy}. These studies establish the feasibility of integrating trainable quantum circuits into standard RL pipelines, but they do not imply that a quantum parameterization will outperform a classical one in a given application.
+
+% % For portfolio allocation, the relevant question in this work is narrower. The EI$3$ baseline already provides the convolutional processing and policy structure needed for the financial task. We therefore do not replace the full policy with a quantum model. Instead, we construct a hybrid architecture in which a single latent block can be removed, instantiated as a classical dense transformation, or replaced by a PQC while the surrounding scaffold is retained. This design motivates the experimental sequence described in Sections~\ref{sec:testbed}--\ref{sec:results} and keeps the comparison focused on the behaviour of the latent-block parameterization under the reported protocol.
+
+\section{Experimental testbed}
+\label{sec:testbed}
+
+\subsection{Environment and dataset}
+\label{subsec:dataset}
+\critic{Deixar claro a diferanca da janela de tempo comparado resutlado usp}
+% % All experiments use the RLPortfolio framework~\cite{RLportfolio}, which provides a Gym-compatible environment for portfolio allocation together with the policy-gradient training loop and the online-learning mechanism used during evaluation.
+
+% % The universe consists of ten equities traded on the Brazilian exchange (B3): ABEV3, BBAS3, BBDC4, ITUB4, LREN3, PETR4, PRIO3, RENT3, VALE3 and WEGE3, with daily closing, high and low prices retrieved from Yahoo Finance. Prices are normalised per asset with a maximum-absolute scaler fitted exclusively on the training window and applied unchanged to the test window; in addition, each observation window is normalised inside the environment by its last closing price. A single observation is therefore a tensor of shape $3 \times 10 \times 50$ (features $\times$ assets $\times$ time window), the window of \num{50} trading days being the history available to the agent at each decision step.
+% The split is out-of-time: training spans $2017$-$01$-$01$ to $2019$-$12$-$31$ and testing spans $2020$-$01$-$14$ to $2020$-$12$-$31$, the latter yielding \num{198} decision steps (\num{199} portfolio-value observations including the initial state). Every simulation starts from an initial capital of \num{100000} monetary units and pays a proportional transaction cost of \SI{0.25}{\percent} on rebalancing. The output layer emits eleven weights: the ten assets plus a cash position representing the option to remain liquid and unremunerated.
+
+\mateus{All experiments use the RLPortfolio framework~\cite{RLportfolio}, which provides a Gym-compatible environment for portfolio allocation together with the policy-gradient training loop and the online-learning mechanism used during evaluation. The Brazilian-market case study reported in~\cite{RLportfolio} serves solely as a methodological reference for our experimental setup: we adopt its asset universe, input features and agent formulation, but deliberately shorten the training horizon, as detailed below. The reference study is not used as a performance benchmark, and no direct comparison with its results is intended.
+
+The universe consists of ten equities traded on the Brazilian exchange (B3): ABEV3, BBAS3, BBDC4, ITUB4, LREN3, PETR4, PRIO3, RENT3, VALE3 and WEGE3, with daily closing, high and low prices retrieved from Yahoo Finance. Prices are normalised per asset with a maximum-absolute scaler fitted exclusively on the training window and applied unchanged to the test window; in addition, each observation window is normalised inside the environment by its last closing price. A single observation is therefore a tensor of shape $3 \times 10 \times 50$ (features $\times$ assets $\times$ time window), the window of \num{50} trading days being the history available to the agent at each decision step.
+
+The split is out-of-time: training spans $2017$-$01$-$01$ to $2019$-$12$-$31$ and testing spans $2020$-$01$-$14$ to $2020$-$12$-$31$, the latter yielding \num{198} decision steps (\num{199} portfolio-value observations including the initial state). This differs from the reference experiment in~\cite{RLportfolio}, which trains on $2011$-$01$-$01$ to $2019$-$12$-$31$ (\num{2233} trading days) and tests on the full calendar year 2020 (\num{248} trading days). Our training window therefore comprises \num{748} trading days, corresponding to three of the original nine years. The reduction is motivated by computational cost: in the policy-gradient loop of RLPortfolio, each training episode traverses the entire training series, so the cost of an episode grows approximately linearly with its length, and the overall cost of the experimental protocol grows accordingly. Restricting the training period keeps the protocol tractable within the available computational budget. The test year is kept essentially unchanged, so that the evaluation still covers the COVID-19 shock in the Brazilian market, the most demanding regime in the reference study.
+
+Given these differences, the results reported here are not directly comparable with those published in~\cite{RLportfolio}, and a comparison between the two would not be fair. Our agent is trained on a shorter and less diverse history; in particular, the 2015--2016 Brazilian recession falls outside its training data. It is also evaluated over a slightly shorter test window. The figures of the reference experiment are cited above only to make these differences in setup explicit. Our analysis should therefore be read as an independent assessment of the framework under a reduced-data regime, rather than as a replication of, or a benchmark against, the original results.
+
+Every simulation starts from an initial capital of \num{100000} monetary units and pays a proportional transaction cost of \SI{0.25}{\percent} on rebalancing. The output layer emits eleven weights: the ten assets plus a cash position representing the option to remain liquid and unremunerated.
+
+}
+
+Two properties of this testbed should be kept in view when reading the results. The test window is a single year, and an atypical one, containing both a sharp drawdown and a strong recovery; the trajectories in \ref{sec:results} therefore describe behaviour under one realised market path, not an expectation over market regimes. \fernando{No held-out validation partition is used: the test environment is also used for periodic validation, and online learning remains enabled during the test episode. Both choices are inherited from the reference framework and are retained to ensure that all models, baseline, classical and hybrid, are evaluated under identical conditions. Their implications for the interpretation of the results are discussed in \ref{sec:limitations}. }\fernando{This block was rewritten.}
+
+\subsection{Training protocol and statistical treatment}
+\label{subsec:protocol}
+
+Because the variability of RL training across initialisations is of the same order as the effects under study, no configuration is characterised by a single run. Each configuration is trained \num{20} times independently, drawing from a single pseudorandom stream seeded at the start of the batch and not reinitialised between runs, so that each run begins from a distinct initialisation and the batch as a whole is reproducible by re-executing the procedure. Because architectures with different parameter counts consume the pseudorandom stream differently, initialisations are \emph{not} paired across models, and all comparisons between configurations are treated as independent samples.
+
+The quantity reported throughout is the portfolio value along the test window, summarised at the last step as the \emph{final value}. Figures show the mean trajectory with a $\pm 1$ standard deviation envelope across runs. Dispersion is compared through the coefficient of variation, which is the appropriate scale-free measure here because the configurations differ in mean level.
+
+Two sets of training hyperparameters are used. Both are presented in  Tab.~\ref{tab:hyperparams}. The \emph{unified protocol} applies an identical learning rate, episode count and batch size to every architecture, and is the protocol under which all proposed variants are evaluated; differences between them are therefore attributable to architecture. The \emph{original configuration} reproduces the hyperparameters published for the reference model~\cite{RLportfolio}, and is used to characterise the baseline in its best known conditions, so that the comparison in \ref{sec:results} is made against the strongest available version of EI$3$.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Training hyperparameters under the two evaluated protocols.}
+  \label{tab:hyperparams}
+  \begin{tabular}{lcc}
+    \toprule
+    Hyperparameter & Unified protocol & Original configuration \\
+    % \midrule
+    Training episodes      & 50                & 120 \\
+    Batch size             & 8                 & 200 \\
+    Learning rate          & $1\times10^{-5}$  & $1\times10^{-5}$ \\
+    Sample bias            & 0.5               & 0.5 \\
+    Action noise           & Dirichlet         & Dirichlet \\
+    \quad $\epsilon$       & 0.2               & 0.2 \\
+    \quad $\alpha$         & 0.01              & 0.01 \\
+    Initialisation seed    & 42                & 42 \\
+    Runs per configuration & 20                & 20 \\
+    % \bottomrule
+  \end{tabular}
+  \\[3pt]
+\end{table}
+
+%\critic{THE SEED IS FIXED -- In the sweep over the width of the quantum register, the seed is set as a function of the width,
+%\begin{equation}
+%  \mathrm{seed}(n) = 42 + n,
+%  \label{eq:seed-rule}
+%\end{equation}
+%so that each register width is evaluated under a distinct fixed seed. We record this explicitly because it means that, in that experiment, the effect of the register width and the effect of the initialization stream are not separable. The consequence is asymmetric and worth stating in advance: the rule weakens any claim of a \emph{difference} between widths, %but it strengthens a claim of \emph{stability}, since agreement across widths is then agreement across three independent pseudorandom streams. \ref{subsec:res-qubit-width} exploits the second reading only.}
+
+% =====================================================================
+
+
+\section{From EI$3$ to a Hybrid architecture}
+\label{sec:architectures}
+
+% This section describes the four architectures evaluated and, more importantly, the reasoning that connects them. They form a chain in which each step changes exactly one thing relative to the previous one, and it is that chain --- rather than any single model --- that carries the argument of the paper.
+\sam{This section outlines the architectures we assessed and, crucially, the rationale linking them. Our baseline model follows the EI$3$ architecture introduced in ~\cite{RLportfolio}. To assess the effect of quantum layers in QRL we insert adaptation in the middle of the architecture. As illustrated in the figure Fig.~\ref{fig:arch-ei3}, our architecture has 5 layers. The first and last layer represents the original EI$3$ baseline.}
+
+\begin{figure*}[!htb]
+  \centering
+  \includegraphics[width=0.85\linewidth]{fig0_overview.png}
+  \caption{\critic{Rewrite and change the figure} \dots}
+  \label{fig:arch-ei3}
+\end{figure*}
+
+\sam{The EI$3$ policy network receives an observation tensor of size $3 \times 10 \times 50$ (features $\times$ assets $\times$ time window) and processes it with a three-branch temporal convolutional module:
+(i) a short-horizon branch (Conv $1\times 3$ followed by Conv $1\times 48$),
+(ii) a mid-horizon branch (Conv $1\times 21$ followed by Conv $1\times 30$), both using ReLU activations, and (iii) a long-horizon branch implemented as a MaxPool $1\times 50$ over the full window. The three branch outputs are concatenated and then concatenated with the previous portfolio weights $a_{t-1}$. A final convolution $1\times 1$ maps this representation to $11$ logits ($10$ assets plus cash), which are normalized with a softmax to produce the allocation vector $w_t$ in the simplex.}
+
+\sam{Our modification of the original EI$3$ introduces three additional layers inserted between the first and last original layers: (i) a latent layer, (ii) an intermediate layer (classical-quantum equivalence), and (iii) an Multi Layer Perceptron (MLP) layer. For this, we initialize the network in the same manner as in IE$3$. A fully connected projection maps the eleven convolutional channels to $n_{qubits}$ values, after which we apply a $\pi\tanh(\cdot)$ scaling to constrain them to the range $[-\pi,\pi]$. Because the subsequent angle encoding is periodic, this operation limits the magnitude of the inputs provided to the quantum block. However, it does not make the learned representation injective. The resulting values are then fed into the intermediate layer. This third layer is where the classical–quantum comparison is carried out. In the \emph{Classical} variant, the latent-layer output is passed through a $\tanh(\cdot)$ activation, then through a Linear layer of size $n_{qubits}$, and finally through another $\tanh(\cdot)$ activation. In the \emph{Quantum} version, the output of the latent layer is passed directly to a QNN with $n_{qubits}$, and this layer’s output is obtained from the expectation values of the $Z$ operator measured on each qubit. The employed quantum-circuit architecture follows the RealAmplitude ansatz with full entanglement, as shown in Fig.~\ref{fig:circuit-q8}}.
+
+\mateus{The $n_{\text{qubits}}$ outputs of the intermediate layer are mapped to the eleven portfolio weights by a classical MLP head ($n_{\text{qubits}}\to 16\to 16\to 11$) followed by a softmax. The head decouples the register width from the action dimension, as in dressed quantum circuits~\cite{Mari2020TransferLearning}, and removes the $[-1,1]$ bound that the readout would otherwise impose on the logits~\cite{Skolik2022QuantumagentsintheGy}.}
+
+
+\begin{figure*}[!htb]
+  \centering
+  \includegraphics[width=\linewidth]{figuras_finais/fig5_circuit_q8.png}
+  \caption{\sam{Real-amplitude QNN layer. The classical latent vector $x\in[-\pi,\pi]^n$ is encoded as rotation angles using $R_y(x_i)$ gates on $n$ qubits. This is followed by a set of trainable $R_y(\theta)$ rotations, a predefined entangling scheme, and a second set of trainable $R_y(\theta)$ rotations. The circuit therefore contains $2n_{qubits}$ quantum parameters. In this work, a fully entangling pattern was employed. The layer returns the expectation-value vector $z_i=\langle Z_i\rangle\in[-1,1]$, which is then fed into the subsequent classical decision head.}}
+  \label{fig:circuit-q8}
+\end{figure*}
+% \section{From EI$3$ to a hybrid architecture}
+% \label{sec:architectures}
+
+% %This section describes the architectures evaluated and, more importantly, the reasoning that connects them. They form a chain in which each step changes exactly one thing relative to the previous one, and it is that chain --- rather than any single model --- that carries the argument of the paper.
+% \sam{Our baseline model is given bo EI$3$ architecture proposed in ~\cite{RLportfolio}. To evaluate the impact of quantum layers in QRL}
+
+% \subsection{Baseline: EI$3$}
+% \label{subsec:arch-ei3}
+
+% We use EI$3$ as the baseline, reproduced from the reference implementation~\cite{RLportfolio} and illustrated in Fig.\ref{fig:arch-ei3}. The observation tensor is fed into three parallel heads; their outputs are concatenated with the prior portfolio weights and then passed through a $1\times1$ convolution that maps directly to the eleven allocation scores, which are converted into weights via a softmax.
+
+% \begin{figure*}[!htb]
+%   \centering
+%   \includegraphics[width=0.85\linewidth]{figuras_finais/fig1_ei3_original.png}
+%   \caption{We refer to the EI$3$ architecture, reproduced here. An observation tensor of size $3 \times 10 \times 50$ (features $\times$ assets $\times$ time window) is fed into a three-branch convolutional module: a short-horizon branch (Conv $1\times3$ then Conv $1\times48$), a medium-horizon branch (Conv $1\times21$ then Conv $1\times30$), each using ReLU activations, and a long-horizon branch realised via MaxPool $1\times50$. The resulting three outputs are concatenated with the previous portfolio allocation $a_{t-1}$ to form a \num{44}-channel representation, which is then passed through a final $1\times1$ convolution to produce eleven scores—ten for the assets and one for cash, fixed at zero—converted by a softmax into the allocation vector $w_t \in \Delta^{10}$. Overall, the network contains \num{4987} trainable parameters. Our proposed variants keep this module unchanged and modify only the components that follow \sam{See old caption and understand the last part of sentence}.}
+%   \label{fig:arch-ei3}
+% \end{figure*}
+% %CAPTION: Reference EI$3$ architecture, as reproduced in this work. The observation tensor of dimensions $3 \times 10 \times 50$ (features $\times$ assets $\times$ time window) enters a three-headed convolutional block: a short-term head (Conv $1\times3$ followed by Conv $1\times48$), a mid-term head (Conv $1\times21$ followed by Conv $1\times30$), both with ReLU activations, and a long-term head implemented as a MaxPool $1\times50$. The three outputs are concatenated with the previous portfolio weights $a_{t-1}$ into a \num{44}-channel representation, which a final $1\times1$ convolution reduces to eleven scores --- the ten assets plus the cash position, held at zero --- normalised by a softmax into the allocation vector $w_t \in \Delta^{10}$. The network has \num{4987} trainable parameters. The proposed variants preserve this block and act only on what follows it.
+
+% %The property that makes EI$3$ a suitable point of departure is precisely the one that makes it unsuitable as a host: the $1\times1$ convolution maps features to allocation scores in a single step, so the network has no intermediate representation whose width is a free parameter. There is no site at which a block of $Q$ neurons --- or $Q$ qubits --- could be inserted without changing the meaning of the surrounding layers.
+% \sam{What makes EI$3$ an appropriate starting point is exactly what prevents it from serving as a host: the $1\times1$ convolution converts features into allocation scores in a single operation, leaving the network without any intermediate representation whose width can be freely chosen. As a result, there is no place where a block of $n$ neurons, or $n$ qubits, could be inserted without altering the function of the adjacent layers.}
+
+% \subsection{Design constraints imposed by a quantum latent block}
+% \label{subsec:design-constraints}
+
+% Creating such a site requires three\sam{two?} changes, each dictated by a property of the quantum block rather than by a search for accuracy.
+
+% %\paragraph{A latent projection with bounded angles.} A dense projection maps the eleven convolutional channels to $Q$ values, followed by a $\pi\tanh(\cdot)$ scaling that constrains them to $[-\pi,\pi]$. Because the subsequent angle encoding is periodic, this transformation is used to bound the values presented to the quantum block. It does not make the learned representation injective.
+
+% \sam{\emph{A latent projection with bounded angles.} A fully connected projection converts the eleven convolutional channels into $n$ values, and then applies a $\pi\tanh(\cdot)$ scaling to restrict them to the interval $[-\pi,\pi]$. Since the angle encoding that follows is periodic, this step serves to cap the inputs passed to the quantum block. It does not render the learned representation injective.}
+
+% %\paragraph{A decision head that consumes the block output.} Because the block emits $Q$ values in $[-1,1]$ rather than eleven allocation scores, a small MLP head is required to map the latent code back to the simplex. This head is identical in every variant.
+
+% \sam{\emph{A decision head that takes the block output as input.} Since the block produces $Q$ values in $[-1,1]$ instead of eleven allocation scores, a lightweight MLP head is needed to project the latent representation back onto the simplex. This head is the same across all variants.}
+
+% % \emph{Removal of the gated residual branch.} An early version of the hybrid model included a residual projection from the latent representation around the block, combined with its output through a learnable gate. This is standard practice for trainability, and it was removed deliberately. With a bypass in place, the decision head can be supplied with the pre-block representation directly, and the gate is free to attenuate the block towards irrelevance; the network can then reach good performance while making essentially no use of the layer under study. Any comparison between a quantum and a classical instantiation of that layer would then be uninformative, because neither model is required to use it. Removing the branch forces the decision head to consume the block output and nothing else, which is what makes the ablation identifiable. The cost --- a harder optimisation problem, and the block becoming a genuine information bottleneck --- is accepted for that reason.
+
+% \critic{\textbf{WE NEED TO REMOVE} \emph{Removal of the gated residual branch.} An early version of the hybrid model included a residual projection from the latent representation around the block, combined with its output through a learnable gate. This is standard practice for trainability, and it was removed deliberately. With a bypass in place, the decision head can be supplied with the pre-block representation directly, and the gate is free to attenuate the block towards irrelevance; the network can then reach good performance while making essentially no use of the layer under study. Any comparison between a quantum and a classical instantiation of that layer would then be uninformative, because neither model is required to use it. Removing the branch forces the decision head to consume the block output and nothing else, which is what makes the ablation identifiable. The cost --- a harder optimisation problem, and the block becoming a genuine information bottleneck --- is accepted for that reason.}
+
+% \mateus{TODO ITEM: Reportamos que removemos a residual, pois o treinamento fica muito inviável. Devemos colocar os experimentos provando isso? Ou apenas assumimos as alegações?}
+
+% \subsection{\critic{The scaffold: QEI3-eq NoCL}}
+% \label{subsec:arch-nolayer}
+% \critic{All the architectures can be discussed in one section.}
+
+% Applying the changes above without inserting any latent block yields the scaffold, denoted QEI3-eq NoCL and shown in Fig.~\ref{fig:arch-nolayer}: the convolutional block feeds the latent projection, the scaled latent code feeds the MLP head directly, and the softmax produces the allocation. This variant exists to answer a question that must be settled before any quantum claim can be made --- whether the restructuring itself, independently of the block, accounts for the behaviour observed later.
+
+% \begin{figure*}[!htb]
+%   \centering
+%   \includegraphics[width=\linewidth]{figuras_finais/fig4_nolayer.png}
+%   \caption{\sam{Could you clarify this figure? What specific experiments were conducted using this architecture?}The No-Layer scaffold, QEI3-eq NoCL. The architecture is that of QEI3-eq (\ref{fig:arch-classical}) with the latent block removed: the latent projection, with its $\pi\tanh(\cdot)$ scaling, feeds the MLP head directly. Convolutional block, projection, decision head and softmax are unchanged, so the difference in behaviour between this variant and QEI3-eq is attributable to the latent block alone. The ablation removes six parameters, \num{5038} against \num{5044} for QEI3-eq in the two-wide instance drawn here, which makes the comparison one between architectures of essentially the same capacity.}
+%   \label{fig:arch-nolayer}
+% \end{figure*}
+
+% \subsection{\critical{Classical instantiation: QEI3-eq}}
+% \label{subsec:arch-classical}
+% \sam{It needs be rewritten}
+
+% %QEI3-eq (\ref{fig:arch-classical}) instantiates the latent block classically, as a dense layer of width $Q$ with $\tanh$ activation. The activation is chosen to match the range of the quantum readout: since $\langle Z_i \rangle \in [-1,1]$ by construction, a classical surrogate with unbounded output would differ from the quantum block in codomain as well as in parameterisation, and the ablation would no longer isolate a single factor. At the reference width of eight, the block contributes \num{72} trainable parameters --- a $8 \times 8$ weight matrix and eight biases --- against roughly $5\times10^{3}$ in the surrounding network.
+
+% \critic{In QEI3-eq (\ref{fig:arch-classical}), the latent block is implemented classically as a dense layer of width $n_{qubits}$ using a $\tanh$ activation. This nonlinearity is selected to align with the quantum measurement range: because $\langle Z_i \rangle$ is constrained to $[-1,1]$ by construction, a classical substitute with unbounded outputs would differ from the quantum block not only in parameterisation but also in codomain, meaning the ablation would no longer isolate a single variable. For the reference width of eight, this block adds \num{72} trainable parameters—an $8 \times 8$ weight matrix plus eight biases—compared with approximately $5\times10^{3}$ parameters in the rest of the network.}
+
+% \begin{figure*}[!htb]
+%   \centering
+%   \includegraphics[width=\linewidth]{figuras_finais/fig2_classical_ours.png}
+%   \caption{Architecture of the proposed classical model, QEI3-eq. The convolutional block is inherited from EI$3$ (\ref{fig:arch-ei3}): the observation tensor of dimensions $3 \times 10 \times 50$ is processed by a short-term head (Conv $1\times3$ followed by Conv $1\times48$), a mid-term head (Conv $1\times21$ followed by Conv $1\times30$) and a long-term head (MaxPool $1\times50$), whose outputs are concatenated with the previous portfolio weights $a_{t-1}$ and reduced by a $1\times1$ convolution to eleven channels. A latent projection --- a fully connected layer followed by a $\pi\tanh(\cdot)$ scaling that constrains the values to $[-\pi,\pi]$ --- feeds the latent block, here a classical surrogate of the quantum layer formed by $\tanh$, a linear map and $\tanh$. An MLP head of three fully connected layers and a softmax produces the allocation vector $w_t \in \Delta^{10}$. The configuration drawn is the two-wide one, with projection $11\to2$ and a $2\times2$ linear surrogate, totalling \num{5044} trainable parameters.}
+%   \label{fig:arch-classical}
+% \end{figure*}
+
+% % TODOITEM: Os diagramas das redes estão com uma diferença na dimensionalidade das camadas de transformação, isso foi gerado com base nos "qubits". Devemos re-rodar os diagramas substituindo por "n_qubits"}
+
+% \subsection{\critic{Quantum instantiation: QEI3}}
+% \label{subsec:arch-quantum}
+
+% \critic{It needs be rewritten}
+
+% \critic{Fig.~(\ref{fig:arch-quantum}) replaces the same block with a variational circuit, preserving input dimension, output dimension and position in the network. The $n_{qubits}$ scaled latent values are written into a $n$-qubit register by angle embedding, a RealAmplitudes ansatz with one repetition and full entanglement is applied, and the block is read out through $\langle Z_i \rangle$ on each qubit. \ref{fig:circuit-q2,fig:circuit-q8} show the circuit at the extremes of the sweep.
+% At the reference width of eight the circuit carries \num{16} trainable parameters, against \num{72} for the classical block it replaces. This asymmetry is not incidental to the comparison; it is one of its findings, and we return to it in \ref{sec:discussion}.}
+
+% \begin{figure*}[!htb]
+%   \centering
+%   \includegraphics[width=\linewidth]{figuras_finais/fig3_quantum_ours_q8.png}
+%   \caption{Architecture of the proposed hybrid model, QEI3, in the \num{8}-qubit configuration. Convolutional block and decision head are those of QEI3-eq (\ref{fig:arch-classical}); the latent block alone is replaced by a quantum neural network. The latent projection maps the eleven convolutional channels to eight angles in $[-\pi,\pi]$, which the angle embedding $E(x)$ writes into an eight-qubit register prepared in $\lvert 0 \rangle$; the variational unitary $U(\theta)$ is a RealAmplitudes ansatz with a single repetition and a full entanglement pattern, and the block is read out through the expectation values $\langle Z_i \rangle$ of the Pauli-$Z$ operator on each qubit. The eight resulting values feed an MLP head ($8\to16$, $16\to16$, $16\to11$) and a softmax. The model has \num{5702} trainable parameters, of which \num{16} are circuit parameters~$\theta$.}
+%   \label{fig:arch-quantum}
+% \end{figure*}
+
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.9\linewidth]{figuras_finais/fig5_circuit_q2.png}
+%   \caption{Variational circuit of the latent block for $2$ qubits, one repetition ($L = 1$) and full entanglement. Each qubit first receives an $R_Y$ rotation whose angle carries one component of the projected input (angle embedding $E(x)$). The RealAmplitudes ansatz $U(\theta)$ then applies a layer of trainable $R_Y$ rotations, a CNOT entangling the pair, and a second layer of trainable $R_Y$ rotations, giving four circuit weights and a single CNOT. The block is read out through $\langle Z_i \rangle$ on each qubit. \sam{We only need one picture $n_{qubits} \in [2,8]$}}
+%   \label{fig:circuit-q2}
+% \end{figure}
+
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=\linewidth]{figuras_finais/fig5_circuit_q8.png}
+%   \caption{The same circuit at $Q = \num{8}$ qubits. The structure is unchanged --- angle embedding, trainable $R_Y$ layer, entanglement, second trainable $R_Y$ layer, and readout in $\langle Z_i \rangle$ --- but full entanglement now requires one CNOT for every pair of qubits: the circuit carries \num{16} weights and \num{28} CNOTs, against \num{4} weights and a single CNOT at two qubits (\ref{fig:circuit-q2}). This growth of the entangling layer, quadratic in the number of qubits, is what makes the simulation cost rise steeply with the width of the latent block, and motivates the restriction of the qubit sweep to \num{2}, \num{4} and \num{8} qubits. The pattern is stated explicitly throughout because it is not the default of the library implementation: under \texttt{reverse\_linear} the same specification would yield seven CNOTs at this width. Since $\text{reps} = 1$ places no trainable parameter between the two-qubit gates, the two patterns carry the same \num{16} parameters and differ only in the fixed entangler applied.}
+%   \label{fig:circuit-q8}
+% \end{figure}
+
+% \subsection{Implementation and simulation regime}
+% \label{subsec:implementation}
+
+% Circuits are built and simulated with Qiskit~\cite{qiskit2024} and integrated with the PyTorch network through the TorchConnector interface, so that the classical and quantum components are optimized end-to-end. Quantum expectation values are evaluated exactly with StatevectorEstimator. Gradients with respect to circuit parameters are obtained with SPSAEstimatorGradient~\cite{spall1992}, using a pseudorandom generator distinct from the training stream, and model parameters are updated jointly with AdamW.
+
+% Exact statevector expectation values are used throughout the quantum experiments reported in this paper. This choice defines the simulation regime of the study and allows the architectural comparison to be made without introducing hardware effects. The resulting experiments therefore characterize the implemented hybrid model under ideal statevector simulation and should not be interpreted as evidence about execution on noisy quantum hardware.
+
+% The quantum configurations evaluated are listed in Tab.~\ref{tab:quantum-configs}.
+
+% \begin{table}[htbp]
+%   \centering
+%   \caption{\critic{We are listing different seed values} Quantum configurations evaluated. The ansatz is RealAmplitudes with $\text{reps} = 1$ and $\text{entanglement} = \texttt{full}$ in every configuration; gate counts are those of the logical circuit, before transpilation to any device connectivity (see \ref{tab:transpiled} for the transpiled cost). All expectation values are computed exactly; seeds follow \ref{eq:seed-rule}.}
+%   \label{tab:quantum-configs}
+%   \begin{tabular}{lccccc}
+%     \toprule
+%     Mode & Qubits & Circuit params. & CNOTs & Seed & Runs \\
+%     % \midrule
+%     Statevector & 2 & 4  & 1  & 44 & 20 \\
+%     Statevector & 4 & 8  & 6  & 46 & 20 \\
+%     Statevector & 8 & 16 & 28 & 50 & 20 \\
+%     % \bottomrule
+%   \end{tabular}
+% \end{table}
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+\sam{I'll start from here}
+
+
+The results are presented in the order of the experimental chain: the baseline, the scaffold, the classical block, the quantum block, and the matched-width comparison. 
+%Each step isolates one factor.
+\sam{The results follow the experimental chain from baseline to scaffold, classical latent block, quantum latent block, and matched-width comparison. This sequence makes the architectural changes explicit, although not every comparison constitutes a causal isolation.}
+
+% \FloatBarrier
+\subsection{Step 1 --- behaviour of the baseline}
+\label{subsec:res-baseline}
+
+Fig.~\ref{fig:ei3-original} characterises EI$3$ under three training budgets before any modification is introduced. Two observations follow.
+
+First, the attainable level of the baseline depends on the training budget, and the dependence is statistically detectable (Kruskal--Wallis $H(2) = 7.66$, $p = 0.022$, $\varepsilon^2 = 0.099$), with mean final values of \num{192638}, \num{216122} and \num{224138} monetary units. The strongest configuration is therefore the long schedule with a large batch size, and it its mean final value of \num{224138} that any proposed variant must be compared against if the comparison is to be fair.
+
+Second, and more consequentially for the design of this study, the dispersion of the baseline is substantial and grows with the budget that produces the best mean: standard deviations of \num{31608}, \num{28132} and \num{55409}, the last corresponding to a coefficient of variation of roughly \num{0.25}. A single training run of this architecture is thus a weak measurement, which is the empirical justification for the repeated-run protocol of \ref{subsec:protocol}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig1_ei3_original.png}
+  \caption{\sam{Is this our first key result, and what is the main takeaway of this figure?} \fernando{In my opinion, this figure and fig. 2 must be placed before the step 2 section starts (page 6). In my understanding, the key takeaway is the strongest configuration of the baseline and the relation that seem to exist between the deviation and the configuration, which seems to be a trade-off, with the best configuration we also receive a large deviation in the results. These key points will be used in the quantum proposal to justify the value of the hybrid architecture.} Original EI$3$ architecture under three training configurations: the reference implementation, a short schedule with a small batch (\num{50} episodes, batch \num{8}), and a long schedule with a large batch (\num{120} episodes, batch \num{200}). Solid lines show the mean evaluation portfolio value over the test period and shaded envelopes denote $\pm 1$ standard deviation across $n = 20$ independent runs per configuration; the dashed grey line marks the initial capital of \num{100000} monetary units. Mean final values are \num{192638}, \num{216122} and \num{224138} monetary units respectively, with standard deviations of \num{31608}, \num{28132} and \num{55409}. The training budget shifts the final-value distribution (Kruskal--Wallis $H(2) = 7.66$, $p = 0.022$, $\varepsilon^2 = 0.099$), the longest schedule attaining the highest mean at the cost of the largest dispersion across runs.}
+  \label{fig:ei3-original}
+\end{figure}
+
+\FloatBarrier
+\subsection{Step 2 --- does the scaffold alone account for the change?}
+\label{subsec:res-scaffold}
+
+Before attributing anything to a latent block, the restructuring itself must be characterised. Fig.~\ref{fig:no-layer} shows the twenty runs of the \fernando{QEI3-eq NoCL} \fernando{Replace by the proper naming pattern} campaign individually, behind their mean.
+
+The scaffold alone raises the level: its mean final value of \num{280563} monetary units exceeds the best baseline configuration by a wide margin. Read uncritically, this would already be a positive result. Read carefully, it is a warning: the standard deviation across runs is \num{82410}, a coefficient of variation of \num{0.29}, and final values span from \num{140902} to \num{375011}. The interval covered by individual runs of the scaffold contains the mean of every configuration reported in this paper.
+
+The run-by-run view also shows \emph{how} the runs differ. They share the shape of the trajectory --- the same drawdown, the same recovery, the same inflections at the same steps --- and separate almost entirely in level. The initialisation is not selecting between qualitatively different policies; it is scaling a policy of largely common shape. This is the behaviour that the latent block will be asked to control, and it is the reason why the analysis that follows treats dispersion as a primary quantity rather than as an error bar around the mean.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_no_layer.png}
+  \caption{Experimental campaign of the QEI3-eq NoCL scaffold: the \num{20} independent runs are drawn individually in light strokes behind their mean trajectory (bold), over the same evaluation window and initial capital as the remaining figures. The runs share the shape of the trajectory and separate mainly in level, which is what produces the wide envelope of this configuration in \ref{fig:layer-width}: final values range from \num{140902} to \num{375011} monetary units, with mean \num{280563} and standard deviation \num{82410}.}
+  \label{fig:no-layer}
+\end{figure}
+
+\FloatBarrier
+\subsection{Step 3 --- width of the classical latent block}
+\label{subsec:res-classical-width}
+
+Fig.~\ref{fig:layer-width} compares the scaffold with the classical instantiation of the block at the reference width of eight neurons, chosen to match the register width of the quantum counterpart.
+
+Inserting the block raises the mean final value from \num{280563} to \num{301294} monetary units and lowers the coefficient of variation from \num{0.29} to \num{0.22}. Both movements are in the expected direction, and neither is decisive: at $n = 20$ per configuration the final-value distributions are not distinguishable.
+
+The correct reading of this result is not that the classical block does nothing. It is that seventy-two additional parameters, placed at this position in the network, produce an effect that this sample size cannot resolve. This establishes the reference point for the quantum experiment: the question is no longer whether a latent block helps in principle, but whether replacing its parameterization produces an effect of a magnitude that the same protocol \emph{can} resolve.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig3_classica_neuronios.png}
+  \caption{\sam{can't be "no classical layer". In the classical framework everything is a classical layer}Effect of the width of the classical latent layer on the proposed classical architecture: QEI3-eq NoCL, without the layer (\num{0} neurons), and QEI3-eq with a layer of \num{8} neurons, the width that matches the number of qubits of the quantum counterpart. Solid lines show the mean evaluation portfolio value and shaded envelopes denote $\pm 1$ standard deviation across $n = 20$ independent runs per configuration. Inserting the layer raises the mean final value from \num{280563} to \num{301294} monetary units and lowers the coefficient of variation from \num{0.29} to \num{0.22}, but the final-value distributions are not distinguishable at the available sample size.}
+  \label{fig:layer-width}
+\end{figure}
+
+% \FloatBarrier
+\subsection{Step 4 --- width of the quantum register under exact simulation}
+\label{subsec:res-qubit-width}
+
+Fig.~\ref{fig:qubit-variation} reports the quantum instantiation at register widths of \num{2}, \num{4} and \num{8} qubits, with expectation values computed exactly.
+
+Two results emerge, and they should be read together rather than in sequence.
+
+\paragraph{No width-dependent difference is detected in this sweep.} Mean final values
+are \num{373616}, \num{373668} and \num{369224} monetary units for two, four and eight qubits, and the three distributions are indistinguishable (Kruskal--Wallis $H(2) = 2.13$, $p = 0.345$, $\varepsilon^2 = 0.002$). The effect size is essentially zero: register width explains no appreciable fraction of the variability in final value. Since \ref{eq:seed-rule} ties each width to a distinct seed, we do not read this as evidence that width is irrelevant in general --- the two factors are confounded in this experiment --- but the confound cuts in the direction that strengthens the conclusion we do draw, since the agreement observed is agreement across three independent initialisation streams.
+
+\paragraph{The dispersion is an order of magnitude below anything reported so
+far.} Standard deviations are \num{4327}, \num{4583} and \num{11075}, which correspond to coefficients of variation of approximately \num{0.012}, \num{0.012} and \num{0.030}. For comparison, the same quantity was \num{0.29} for the scaffold and \num{0.22} for its classical instantiation. Because expectation values are exact, none of this residual spread is estimation noise: it is initialisation variance, measured under the same protocol that produced the much larger figures in \ref{subsec:res-scaffold,subsec:res-classical-width}.
+
+The two-qubit configuration has four circuit parameters and one logical CNOT, whereas the eight-qubit configuration has sixteen circuit parameters and twenty-eight logical CNOTs. These counts characterize the implemented circuits, but the experiments do not provide a common end-to-end cost metric from which to infer a cost--benefit optimum. The eight-qubit configuration is retained in the matched-width comparison because it corresponds to the width used for the classical latent block.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig4_quantica_qubits.png}
+  \caption{\sam{Do double figure a) classical b) quantum}Quantum architecture under statevector simulation as a function of the width of the quantum latent layer: \num{2}, \num{4} and \num{8} qubits. Colour encodes the number of qubits on a single-hue scale, light to dark. Solid lines show the mean portfolio value and shaded envelopes denote $\pm 1$ standard deviation across $n = 20$ independent runs per configuration. Expectation values are computed exactly, so the dispersion shown is due to initialisation alone and not to sampling noise. The three widths are indistinguishable in final value (Kruskal--Wallis $H(2) = 2.13$, $p = 0.345$, $\varepsilon^2 = 0.002$), with mean final values of \num{373616}, \num{373668} and \num{369224} monetary units; the \num{8}-qubit configuration is the most dispersed of the three (standard deviation \num{11075} against \num{4327} and \num{4583}).}
+  \label{fig:qubit-variation}
+\end{figure}
+
+% \FloatBarrier
+\subsection{Step 5 --- matched-width comparison}
+\label{subsec:res-headtohead}
+
+The two instantiations of the latent block can now be compared at the same width, under the same protocol, inside the same network. At eight units, the classical block reaches a mean final value of \num{301294} with a coefficient of variation of \num{0.22}; the quantum block reaches \num{369224} with a coefficient of variation of approximately \num{0.030}, using \num{16} trainable parameters against \num{72}.
+
+\ref{tab:summary} collects every campaign reported above on a common scale. Read down the table, the ordering is consistent: the level rises and the dispersion falls along the chain EI$3$ $\to$ scaffold $\to$ classical block $\to$ quantum block, and the largest single movement in dispersion occurs at the last step.
+\begin{table}[htbp]
+  \centering
+  \caption{Summary of all experimental campaigns. Each row reports the distribution of the final portfolio value (monetary units; initial capital \num{100000}) at the end of the 2020 test window, over $n$ independent training runs. s.d.\ is the sample standard deviation across runs and CV $= \mathrm{s.d.}/\text{mean}$ is the coefficient of variation, used as the scale-free measure of run-to-run dispersion. The first block characterises the EI$3$ baseline under three training configurations; all remaining rows use the unified protocol of table~\ref{tab:hyperparams} and differ only in the latent block: absent (scaffold), a dense $\tanh$ layer (72 parameters at 8 neurons), or a RealAmplitudes circuit with reps $=1$ and full entanglement ($2Q$ parameters) evaluated with exact expectation values. Quantum rows use the width-dependent seeds of eq.~\eqref{eq:seed}, so cross-model comparisons are between unpaired samples and are reported descriptively.}
+  \label{tab:summary}
+  \begin{tabular}{lccccc}
+    \toprule
+    Configuration & Latent block & $n$ & Mean & s.d. & CV \\
+    \midrule
+    EI3, reference impl.      & ---        & 20 & \num{192638} & \num{31608} & 0.164 \\
+    EI3, 50 ep.\ / batch 8    & ---        & 20 & \num{216122} & \num{28132} & 0.130 \\
+    EI3, 120 ep.\ / batch 200 & ---        & 20 & \num{224138} & \num{55409} & 0.247 \\
+    \midrule
+    QEI3-eq NoCL              & absent     & 20 & \num{280563} & \num{82410} & 0.294 \\
+    QEI3-eq                   & 8 neurons  & 20 & \num{301294} & \num{65509} & 0.217 \\
+    \midrule
+    QEI3                      & 2 qubits   & 20 & \num{373616} & \num{4327}  & 0.012 \\
+    QEI3                      & 4 qubits   & 20 & \num{373668} & \num{4583}  & 0.012 \\
+    QEI3                      & 8 qubits   & 20 & \num{369224} & \num{11075} & 0.030 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+We deliberately refrain from declaring this difference significant. The comparison is between batteries that were not seed-paired --- the classical campaign ran under seed \num{42} and the eight-qubit quantum campaign under seed \num{50}, per \ref{eq:seed-rule} --- and the corresponding hypothesis tests have not yet been computed. What can be asserted at this stage is descriptive and, we believe, still substantive: the quantum instantiation attains a higher mean level with a dispersion roughly an order of magnitude smaller, and does so at three distinct widths under three distinct seeds, whereas the classical instantiation was not distinguishable from having no block at all under the same sample size.
+
+% =====================================================================
+
+% =====================================================================
+\section{Limitations and interpretation}
+\label{sec:limitations}
+
+The results characterize the architectures and training campaigns evaluated in this study. They do not establish quantum computational advantage or identify a uniquely quantum mechanism for the observed differences. The quantum circuits are evaluated with exact statevector expectation values, the evaluation covers a single 2020 market path, and the classical and quantum campaigns are not seed-paired. In the register-width sweep, the pseudorandom seed changes with $Q$, so register width and initialization stream are confounded. These factors limit causal interpretation and generalization beyond the reported testbed.
+
+The principal classical--quantum comparison should therefore be read descriptively. Under the reported protocol, the tested quantum configurations have higher observed mean final portfolio values and lower run-to-run dispersion than the tested classical configurations. Establishing whether these differences are reproducible across market periods and attributable to the latent-block parameterization requires additional controlled experiments, including matched random streams and predefined between-model statistical tests.
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{novas_imagens/imagem1.png}
+    \caption{\mateus{FIG. [n]. Comparison between the width of the classical latent block and that of the quantum register in the adapted EI3 architecture, where (a) contrasts the network without a latent block (0 neurons) with the 8-neuron classical block, while (b) gathers the quantum block with Q = 2, 4, and 8 qubits. The vertical axis, shared by both panels, represents the portfolio value in monetary units over the 198 steps of the 2020 evaluation window. Solid lines indicate the mean and shaded envelopes denote ±1 standard deviation across n = 20 runs per configuration; the dashed grey line marks the initial capital of 100 000. In (b), expectation values are computed exactly via statevector simulation, with no sampling noise. Note that the three curves in (b) nearly overlap. Overall, the quantum block reaches mean final values between 369 224 and 373 668, with a coefficient of variation (CV) of 0.012 to 0.030, compared with 280 563 (CV = 0.29) and 301 294 (CV = 0.22) in (a), with no detectable difference across widths (Kruskal–Wallis H(2) = 2.13, p = 0.345).}}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{novas_imagens/imagem2.png}
+    \caption{\mateus{FIG. [n]. Comparison between the reference implementation of EI3 and the three variants of the adapted architecture over the 2020 evaluation window (198 trading steps), where the vertical axis represents the portfolio value in monetary units. Gold denotes EI3; purple, the adapted network without a latent block (NoCL); green, the 8-neuron classical block (tanh, linear layer, and tanh; 72 parameters); and dark blue, the 8-qubit quantum block (RealAmplitudes with one repetition and full entanglement; 16 parameters), simulated with exact statevector expectation values. Solid lines indicate the mean and shaded envelopes denote ±1 standard deviation across n = 20 runs per configuration; the dashed grey line marks the initial capital of 100 000. Note that the three adapted variants share the shape of the trajectory, including the initial drawdown and the jump near step 172, and differ mainly in level. Overall, the mean final values are 192 638, 280 563, 301 294, and 369 224, with coefficients of variation of 0.164, 0.29, 0.22, and 0.030, respectively.}}
+    \label{fig:placeholder}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{novas_imagens/imagem3.png}
+    \caption{\mateus{FIG. [n]. Comparison between the effect of the classical latent-block width (left panel) and the quantum register width (right panel) in the adapted EI3 architecture, considering 2, 4, and 8 neurons and Q = 2, 4, and 8 qubits, respectively. The vertical axis, shared by both panels, represents the portfolio value in monetary units over the 198 steps of the 2020 evaluation window. Colour intensity encodes width, from light (2) to dark (8), in green for the classical block and in blue for the quantum block. Solid lines indicate the mean and shaded envelopes denote ±1 standard deviation across n = 20 runs per configuration. The dashed grey line marks the initial capital of 100 000. Circuit expectation values are computed exactly via statevector simulation. Note that, in both panels, the curves for the three widths nearly overlap. Overall, width does not visibly alter the mean trajectory in either block, whereas the dispersion of the classical block (CV = 0.22 at 8 neurons) remains roughly an order of magnitude above that of the quantum block (0.012 to 0.030).}}
+    \label{fig:placeholder}
+\end{figure}
+
+
+% \bibliographystyle{}
+\bibliography{ref}
+
+https://arxiv.org/abs/2601.18811 % Paper extremamente relevante de QRL
+
+\end{document}
