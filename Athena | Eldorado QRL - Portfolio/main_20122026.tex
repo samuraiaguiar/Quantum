@@ -40,7 +40,10 @@
 \newcommand{\id}{\mathds{1}}
 
 \newcommand{\sam}[1]{\textcolor{blue}{[SB: {#1}]}}
-\newcommand{\rev}[1]{\textcolor{OliveGreen}{#1}}
+\newenvironment{oldtxt}{\par\color{red}\textbf{[OLD]}~}{\par}
+\newenvironment{newtxt}{\par\color{blue}\textbf{[SB -- NEW]}~}{\par\medskip}
+\newcommand{\oldin}[1]{\textcolor{red}{[\textbf{OLD:} #1]}}
+\newcommand{\newin}[1]{\textcolor{blue}{[\textbf{SB--NEW:} #1]}}
 \newcommand{\critic}[1]{\textcolor{red}{[\textbf{REVIEW:} {#1}]}}
 \newcommand{\fernando}[1]{{\color{green!50!black} [FC: #1]}}
 \newcommand{\mateus}[1]{{\color{blue!90!black} [MC: #1]}}
@@ -143,18 +146,35 @@
 \date{\today}
 
 \begin{abstract}
+\begin{oldtxt}
+Hybrid quantum--classical models provide a practical setting for studying parameterized quantum circuits inside otherwise classical learning pipelines. We study whether replacing a classical latent transformation with a variational quantum circuit changes the allocation behaviour of an otherwise shared reinforcement-learning portfolio policy derived from EI3. A classical ReLU core and a two-layer data re-uploading circuit of the same width are compared over 22 configurations of latent dimension, batch size and asset universe (with and without PRIO3), each trained with 20 matched seeds and evaluated on the 2020 Brazilian equity market with exact statevector simulation. The most consistent difference is temporal: the quantum policies show a larger early-to-late reduction in allocation entropy in all 11 matched contrasts, nine of which remain significant after Holm correction. Mean returns are higher for the quantum policies in all eight original-universe configurations, but none of these differences survives Holm correction, and without PRIO3 the ordering depends on the batch size. In both architectures most runs concentrate the capital in a single asset, whose identity depends on the asset universe and the batch size. The results characterize the tested architectures on a single market path, and we make no claim of quantum advantage.
+\end{oldtxt}
+\begin{newtxt}
 Hybrid quantum--classical models provide a practical setting for studying parameterized quantum circuits (PQCs) inside otherwise classical learning pipelines. We replace the latent block of a reinforcement-learning (RL) portfolio policy based on the EI3 architecture with a two-layer data re-uploading circuit and ask whether, and how, this changes the allocation behaviour of the policy. A classical ReLU core and the quantum core of the same width are compared in 11 matched pairs of configurations (22 in total), varying latent dimension, batch size and asset universe (with and without PRIO3); each configuration is trained with 20 seeds and evaluated on the 2020 Brazilian equity market with exact statevector simulation. Three findings emerge. First, in both architectures most runs concentrate the capital in a single asset and many reproduce the buy-and-hold value of PRIO3, the strongest asset of the training period; removing this asset changes the outcome far more than replacing the core. Second, the quantum policies show a larger early-to-late reduction in allocation entropy in all 11 matched contrasts, nine of which remain significant after Holm correction. Third, mean returns are higher for the quantum policies in all eight original-universe configurations, but none of these differences survives Holm correction. Because the quantum core is trained with SPSA while the classical core uses exact backpropagation, and the two cores differ in output range and parameter count, these differences are architecture-associated rather than attributable to the circuit itself. The results characterize the tested architectures on a single market path, and we make no claim of quantum advantage.
+\end{newtxt}
 \end{abstract}
 
 \maketitle
 
-\begin{tcolorbox}[colback=blue!3,colframe=blue!60!black,title={Nota de revis\~ao -- SB (20/12/2026)},breakable]
+\begin{tcolorbox}[colback=blue!3,colframe=blue!60!black,title={Como ler esta vers\~ao -- SB (20/12/2026)},breakable]
 \small
-Esta vers\~ao j\'a incorpora altera\c{c}\~oes de reda\c{c}\~ao e estrutura feitas diretamente no texto: t\'itulo, resumo, contribui\c{c}\~oes, nota\c{c}\~ao unificada, Discuss\~ao em prosa, Tabelas II e III, remo\c{c}\~ao das se\c{c}\~oes de notas internas (comentadas no final) e bibliografia. Coment\'arios \sam{\ldots} marcam o que \textbf{n\~ao d\'a para resolver s\'o com texto} e exige novos experimentos, dados ou confirma\c{c}\~ao no c\'odigo. Prioridade, em ordem: (1) vazamento val/test; (2) semente SPSA por execu\c{c}\~ao; (3) baselines (1/N, CDI, Ibovespa, momentum de treino, EI3 original); (4) controles cl\'assico com $\tanh$ e qu\^antico com gradiente exato; (5) ICs de tamanho de efeito; (6) segundo per\'iodo de teste.
+\textcolor{red}{\textbf{[OLD]}} = texto original do \texttt{main.tex} que foi alterado ou removido.\\
+\textcolor{blue}{\textbf{[SB -- NEW]}} = texto proposto em substitui\c{c}\~ao (logo abaixo do OLD). Trechos s\'o acrescentados aparecem apenas como \textcolor{blue}{[\textbf{SB--NEW:} \ldots]}.\\
+\sam{\ldots} sem OLD/NEW = coment\'ario sobre algo que \textbf{n\~ao d\'a para resolver s\'o com texto} (exige experimento, dado ou confirma\c{c}\~ao no c\'odigo).\\
+Texto sem marca\c{c}\~ao = original mantido.
 
-\textbf{Narrativa proposta:} (i) as duas pol\'iticas convergem para o vencedor do treino; (ii) o universo de ativos domina a escolha do n\'ucleo; (iii) a assinatura temporal de entropia \'e robusta, mas sua atribui\c{c}\~ao ao circuito depende dos controles. Resumo, Discuss\~ao e Conclus\~ao j\'a seguem essa ordem; os Resultados ainda est\~ao na ordem antiga -- ver coment\'ario no in\'icio da Se\c{c}.~V.
+\textbf{Prioridades:} (1) vazamento val/test; (2) semente SPSA por execu\c{c}\~ao; (3) baselines (1/N, CDI, Ibovespa, momentum de treino, EI3 original); (4) controles cl\'assico com $\tanh$ e qu\^antico com gradiente exato; (5) ICs de tamanho de efeito; (6) segundo per\'iodo de teste.
+
+\textbf{Narrativa proposta:} (i) as duas pol\'iticas convergem para o vencedor do treino; (ii) o universo de ativos domina a escolha do n\'ucleo; (iii) a assinatura temporal de entropia \'e robusta, mas sua atribui\c{c}\~ao ao circuito depende dos controles.
 \end{tcolorbox}
-\sam{Autores: completar nomes (Mateus, Erhon, Fernando, Antonio), e-mails, autor correspondente e ORCID.}
+
+\begin{oldtxt}
+T\'itulo: A Hybrid Quantum--Classical Policy Network for Reinforcement-Learning Portfolio Optimization
+\end{oldtxt}
+\begin{newtxt}
+T\'itulo: Allocation Dynamics of a Hybrid Quantum--Classical Policy for Reinforcement-Learning Portfolio Management: A Matched-Seed Study
+\end{newtxt}
+\sam{Pre\^ambulo: removidos \texttt{psfrag}, \texttt{ifsym} e \texttt{xr} (auto-refer\^encia ao pr\'oprio \texttt{main}). Autores: completar nomes (Mateus, Erhon, Fernando, Antonio), e-mails, autor correspondente e ORCID.}
 
 \section{Introduction}
 \label{sec:introduction}
@@ -165,15 +185,27 @@ Parameterized quantum circuits provide a trainable interface between classical d
 
 Quantum-computing research in finance spans optimization, machine learning, simulation, and related workflows, but the maturity and evidence base differ substantially across applications~\cite{Orus2019QuantumFinance,Herman2023QuantumFinance}. Recent financial QML studies include hybrid/quantum predictive modelling~\cite{Thakkar2024FinancialForecasting} and variational quantum portfolio optimization~\cite{Scursulim2026MulticlassPortfolio}; these address different learning and optimization settings from the sequential RL problem studied here.
 
+
+\begin{oldtxt}
+Quantum reinforcement learning extends the hybrid variational paradigm to sequential decision making. Variational quantum circuits have been explored both as value-function approximators and as parameterized policies~\cite{Chen2020VariationalQuantumCi,Jerbi2021ParametrizedQuantumP,Skolik2022QuantumagentsintheGy,Sequeira2023Policygradientsusing}. Recent benchmarking studies, however, emphasize that practical QRL comparisons require careful control of classical baselines, sample complexity, stochastic variability, and statistical uncertainty~\cite{Meyer2025BenchmarkingQuantumR,Kruse2025BenchmarkingQuantumRL}. Collectively, these studies establish the feasibility of training PQC-based value functions and policies in RL environments~\cite{Chen2020VariationalQuantumCi, Jerbi2021ParametrizedQuantumP, Skolik2022QuantumagentsintheGy,Sequeira2023Policygradientsusing}. Broader surveys and recent benchmarks, however, do not support treating those demonstrations as evidence of a generic practical QRL advantage~\cite{Meyer2022SurveyQuantumRL,Kaldari2025QRLReview,Meyer2025BenchmarkingQuantumR,Kruse2025BenchmarkingQuantumRL}. Robustness studies further motivate treating sensitivity to perturbations and training conditions as an empirical question rather than an intrinsic property of the quantum policy~\cite{Skolik2023Robustnessofquantumr}.
+\end{oldtxt}
+\begin{newtxt}
 Quantum reinforcement learning (QRL) extends the hybrid variational paradigm to sequential decision making. Variational quantum circuits have been trained both as value-function approximators and as parameterized policies~\cite{Chen2020VariationalQuantumCi,Jerbi2021ParametrizedQuantumP,Skolik2022QuantumagentsintheGy,Sequeira2023Policygradientsusing}, which establishes feasibility. Surveys and recent benchmarks, however, do not support treating these demonstrations as evidence of a generic practical advantage, and stress that QRL comparisons require careful control of classical baselines, sample complexity, stochastic variability and statistical uncertainty~\cite{Meyer2022SurveyQuantumRL,Kaldari2025QRLReview,Meyer2025BenchmarkingQuantumR,Kruse2025BenchmarkingQuantumRL}. Robustness studies further suggest treating sensitivity to perturbations and training conditions as an empirical question rather than an intrinsic property of the quantum policy~\cite{Skolik2023Robustnessofquantumr}.
+\end{newtxt}
+\sam{Motivo: o par\'agrafo original citava os mesmos dois grupos de refer\^encias duas vezes com a mesma mensagem.}
+
 Accordingly, in this paper ``quantum'' denotes the parameterization of one component of the policy network rather than a claim of quantum advantage. A recent preprint applies variational QRL directly to dynamic portfolio optimization and reports competitive risk-adjusted performance for quantum analogues of DDPG and DQN~\cite{Gurgul2026QRLPortfolio}. Because that study uses different architectures and evaluation choices, it is treated here as closely related contemporary work rather than direct evidence for the latent-block comparison performed in this study.
-\sam{Sugest\~ao: uma pequena tabela comparando com Gurgul2026 (arquitetura, mercado, baseline, gradiente, n\'umero de seeds) posiciona melhor a contribui\c{c}\~ao.}
+\sam{Sugest\~ao: uma pequena tabela comparando com Gurgul2026 (arquitetura, mercado, baseline, gradiente, n\'umero de seeds).}
 
 Portfolio management is a useful setting in which to study this distinction. The portfolio-RL literature is broad but methodologically heterogeneous, with recent reviews documenting substantial variation in datasets, reward definitions, baselines, and evaluation protocols~\cite{Rezaei2025DRLPortfolioReview,Rout2026RLPortfolioReview}. Moreover, large-scale empirical evidence shows that sophisticated DRL policies do not uniformly outperform simple allocation rules once transaction costs and dataset variation are considered~\cite{Kruthof2025CanDRLBeat1N}. Unlike static portfolio construction, sequential portfolio management repeatedly maps evolving market observations and previous allocations into new portfolio weights. Jiang et al. formulated this problem using deep reinforcement learning and introduced the EIIE architecture for portfolio selection~\cite{jiang2017deepreinforcementlearningframework}. RLPortfolio provides an open reinforcement-learning framework for financial portfolio optimization and implements policy architectures derived from this line of work, including the EI3 policy used as the starting point of the present study~\cite{RLportfolio}.
 RL performance estimates can vary materially across random seeds, implementation choices, and evaluation protocols, making repeated runs and uncertainty-aware reporting essential for model comparison~\cite{Henderson2018DRLMatters,Agarwal2021StatisticalPrecipice,Patterson2024EmpiricalDesign}. This issue is particularly important here because the scientific question concerns differences between two policy parameterizations rather than the best single observed trajectory.
 
+
+\begin{oldtxt}
+This work therefore asks a deliberately narrow question: whether replacing a classical latent transformation with a variational quantum circuit changes the allocation behaviour of an otherwise shared RL portfolio policy derived from EI3. The research questions and hypotheses are stated in Section~\ref{sec:rq}, the experimental design in Section~\ref{sec:method}, the results in Section~\ref{sec:results} and their interpretation in Section~\ref{sec:discussion}. Because the circuits are small and classically simulated, the experiments are not designed to demonstrate computational speedup, hardware advantage, or end-to-end resource advantage.
+\end{oldtxt}
+\begin{newtxt}
 This work therefore asks a deliberately narrow question: whether replacing a classical latent transformation with a variational quantum circuit changes the allocation behaviour of an otherwise shared RL portfolio policy derived from EI3. The latent block is a natural insertion point because it is the only stage at which the two cores can be swapped while keeping the input and output dimensions, the feature extractor and the decision head fixed. The two cores nevertheless differ in output range, nonlinearity and trainable-parameter count, and these differences are part of what is being compared. Because the circuits are small and classically simulated, the experiments are not designed to demonstrate computational speedup, hardware advantage, or end-to-end resource advantage.
-\sam{Falta uma frase com a hip\'otese estrutural: por que esperar mudan\c{c}a de comportamento (sa\'ida limitada, n\~ao linearidade trigonom\'etrica, emaranhamento entre componentes latentes)? Depende da vis\~ao dos autores -- n\~ao preenchi.}
 
 Our contributions are as follows:
 \begin{enumerate}
@@ -182,9 +214,10 @@ Our contributions are as follows:
 \item The characterization of an architecture-associated temporal signature: a larger early-to-late reduction in allocation entropy for the quantum policies.
 \item An explicit list of the confounders that prevent attributing this signature to the circuit, and of the controls required to do so.
 \end{enumerate}
-\sam{Incluir o link do reposit\'orio de c\'odigo e dados como contribui\c{c}\~ao (5) quando estiver p\'ublico.}
 
 The research questions and hypotheses are stated in Section~\ref{sec:rq}, the experimental design in Section~\ref{sec:method}, the results in Section~\ref{sec:results} and their interpretation in Section~\ref{sec:discussion}.
+\end{newtxt}
+\sam{Falta ainda a hip\'otese estrutural (por que esperar mudan\c{c}a de comportamento?) -- depende da vis\~ao dos autores. Incluir o link do reposit\'orio como contribui\c{c}\~ao (5) quando p\'ublico.}
 
 \section{Background and related work}
 \label{sec:background}
@@ -195,7 +228,7 @@ The research questions and hypotheses are stated in Section~\ref{sec:rq}, the ex
 In the formulation of Jiang et al.~\cite{jiang2017deepreinforcementlearningframework}, capital allocation is cast as a deterministic policy that maps a window of recent price history to a weight vector on the simplex. The state is a tensor of price-derived features across assets and time; the action is the target allocation; and the reward is the logarithmic growth of portfolio value net of transaction costs, so that the objective optimised by policy gradient is the cumulative log-return of the episode.
 
 The architecture underpinning this formulation is the Ensemble of Identical Independent Evaluators (EIIE). Each asset is scored by a weight-sharing network applied independently along the asset axis, and the scores are normalised into an allocation. In EI3, weight sharing makes the evaluation of an asset independent of its index within the universe and lets the network generalise across universes of different cardinality. The policies compared here retain the shared convolutional extractor but add fully connected projections across the asset positions, so these two properties no longer hold for them, and the universe without PRIO3 requires retraining.
-\sam{\textbf{Precisa de experimento.} Sem invari\^ancia por permuta\c{c}\~ao, a pol\'itica pode aprender a identidade do ativo (o \'indice) em vez de avaliar pre\c{c}os, o que explicaria a converg\^encia para PRIO3. Propostas: rodar o EI3 original como terceiro bra\c{c}o; testar a permuta\c{c}\~ao da ordem dos ativos no teste.} Two further mechanisms are inherited by all models in this paper --- the feedback of the previous weight vector, which allows the agent to price the cost of rebalancing, and convolutions along the temporal axis, which compress each asset's history into a compact representation. EI3~\cite{RLportfolio} extends EIIE with a three-headed convolutional block that aggregates short-, medium- and long-term temporal structure, and was evaluated on Brazilian equities, which makes it the natural starting point for the present testbed.
+\sam{\textbf{Precisa de experimento.} Sem invari\^ancia por permuta\c{c}\~ao, a pol\'itica pode aprender a identidade do ativo (o \'indice). Rodar o EI3 original como terceiro bra\c{c}o e testar a permuta\c{c}\~ao da ordem dos ativos.} Two further mechanisms are inherited by all models in this paper --- the feedback of the previous weight vector, which allows the agent to price the cost of rebalancing, and convolutions along the temporal axis, which compress each asset's history into a compact representation. EI3~\cite{RLportfolio} extends EIIE with a three-headed convolutional block that aggregates short-, medium- and long-term temporal structure, and was evaluated on Brazilian equities, which makes it the natural starting point for the present testbed.
 
 \subsection{Parameterised quantum circuits as trainable layers}
 \label{subsec:bg-pqc}
@@ -203,22 +236,28 @@ The architecture underpinning this formulation is the Ensemble of Identical Inde
 The quantum component studied here is a parameterised quantum circuit (PQC) used as a trainable latent layer. PQCs are flexible variational models whose accessible function class, effective capacity, and optimization landscape depend on encoding and circuit architecture~\cite{Benedetti2019Parameterizedquant,Schuld2021Effectofdataencodi,Haug2021CapacityQuantumGeometry}. Expressibility and trainability need not improve together: highly expressive ansatzes can exhibit smaller gradients and barren-plateau behaviour under particular conditions~\cite{Sim2019ExpressibilityandE,Holmes2022ConnectingAnsatzEx,Larocca2025BarrenPlateaus}.
 A PQC layer requires three ingredients that are directly relevant to the architecture developed below: a map from classical features to a quantum state, a parameterised unitary, and a measurement that returns classical values to the surrounding network~\cite{Benedetti2019Parameterizedquant,Cerezo2021Variationalquantum}. In data re-uploading circuits, such as the one used here, the first two ingredients are interleaved: the encoding is repeated in every layer, between trainable rotations~\cite{PerezSalinas2020DataReuploading}.
 
-Given a latent dimension $D$, the classical network first outputs a vector $\mathbf z\in\mathbb{R}^{D}$, which the quantum policy encodes, without rescaling, into a $D$-qubit data re-uploading circuit read out through the local expectation values $\langle Z_j\rangle$; the circuit is specified in Section~\ref{subsec:qcore}.
-\sam{\textbf{Precisa de experimento ou dado.} $R_Y(z_j)$ \'e peri\'odica e a proje\c{c}\~ao linear n\~ao limita $z_j$, ent\~ao entradas grandes se dobram (aliasing). Reportar a distribui\c{c}\~ao emp\'irica de $\mathbf z_t$ ou testar uma reescala $\pi\tanh(\cdot)$ antes da codifica\c{c}\~ao.}
 
-This input--output structure is central to the comparison because data encoding and measurement determine which classical features enter the circuit and which quantum observables are exposed to the downstream network~\cite{Schuld2021Effectofdataencodi}. Matching the classical and quantum interfaces therefore controls input/output dimensionality, but not the output range ($[0,\infty)$ for the classical core and $[-1,1]$ for the circuit), and it does not equate the two blocks' function classes or effective capacities~\cite{Haug2021CapacityQuantumGeometry}. Each local Pauli-$Z$ expectation value lies in $[-1,1]$, so the quantum block has a bounded $D$-dimensional output. Through the linear output projection, this bound limits the magnitude of the portfolio logits and hence how sharply the softmax can concentrate, which is itself a candidate mechanism for differences in allocation entropy.
-\sam{\textbf{Precisa de experimento.} Controle cl\'assico com $\tanh$ (ou $\cos$) no lugar de ReLU, mesma largura $D$, para separar o efeito da sa\'ida limitada do efeito do circuito.}
+\begin{oldtxt}
+Given a latent dimension $D$, the classical network first outputs a vector $x\in\mathbb{R}^{D}$. In the quantum policy, the entries of this vector are mapped, without rescaling, to a $D$-qubit register through a data re-uploading circuit~\cite{PerezSalinas2020DataReuploading}: each of its $L=2$ layers applies $R_Y(x_i)$, followed by trainable $R_Y(\theta^y_{\ell i})$ and $R_Z(\theta^z_{\ell i})$ rotations, to every qubit $i$, and then a linear chain of CNOT gates between neighbouring qubits, so that the input is encoded again in every layer. The circuit is then read out through the local expectation values $\langle Z_i\rangle$, producing a $D$-dimensional real vector that is consumed by the classical decision head.
+\end{oldtxt}
+\begin{newtxt}
+Given a latent dimension $D$, the classical network first outputs a vector $\mathbf z\in\mathbb{R}^{D}$, which the quantum policy encodes, without rescaling, into a $D$-qubit data re-uploading circuit read out through the local expectation values $\langle Z_j\rangle$; the circuit is specified in Section~\ref{subsec:qcore}.
+\end{newtxt}
+\sam{Motivo: descri\c{c}\~ao do circuito duplicada com a Se\c{c}.~IV-D e nota\c{c}\~ao inconsistente ($x$/$\mathbf z$, $R_Y$/$R_y$, $i$/$j$). \textbf{Precisa de dado:} $R_Y(z_j)$ \'e peri\'odica e $z_j$ n\~ao \'e limitado (aliasing); reportar a distribui\c{c}\~ao de $\mathbf z_t$ ou testar $\pi\tanh(\cdot)$.}
+
+This input--output structure is central to the comparison because data encoding and measurement determine which classical features enter the circuit and which quantum observables are exposed to the downstream network~\cite{Schuld2021Effectofdataencodi}. Matching the classical and quantum interfaces therefore controls input/output dimensionality, but not the output range ($[0,\infty)$ for the classical core and $[-1,1]$ for the circuit), and it does not equate the two blocks' function classes or effective capacities~\cite{Haug2021CapacityQuantumGeometry}. Each local Pauli-$Z$ expectation value lies in $[-1,1]$, so the quantum block has a bounded $D$-dimensional output. \newin{Through the linear output projection, this bound limits the magnitude of the portfolio logits and hence how sharply the softmax can concentrate, which is itself a candidate mechanism for differences in allocation entropy.}
+\sam{\textbf{Precisa de experimento.} Controle cl\'assico com $\tanh$ no lugar de ReLU, mesma largura $D$.}
 
 \section{Research objectives and hypotheses}
 \label{sec:rq}
-The primary objective is to determine whether replacing a classical latent transformation with a variational quantum circuit changes the allocation behavior of an otherwise shared reinforcement-learning portfolio policy. This is a behavioral characterization, not a demonstration of quantum computational or financial advantage. The study addresses four research questions (RQ):
+The primary objective is to determine whether replacing a classical latent transformation with a variational quantum circuit changes the allocation behavior of an otherwise shared reinforcement-learning portfolio policy. This is a behavioral characterization, not a demonstration of quantum computational or financial advantage. \oldin{We can split the scope of this study in four research questions (RQ), described below:} \newin{The study addresses four research questions (RQ):}
 
 \begin{description}
 \item[RQ1] Do classical and hybrid quantum policies differ in their temporal transitions between diversified and concentrated allocations?
 \item[RQ2] How are these differences associated with latent dimension $D$ and training batch size $B$?
 \item[RQ3] Are the observed allocation patterns retained when the investment universe is changed by excluding the training-period outlier PRIO3?
-\item[RQ4] How do concentration, meaningful diversification, and turnover relate to net realized portfolio returns and downside risk? (descriptive)
-\sam{Mantive RQ4 como descritiva. Para torn\'a-la inferencial: regress\~ao do retorno por execu\c{c}\~ao em $\Delta H$, turnover e concentra\c{c}\~ao, com efeito aleat\'orio de configura\c{c}\~ao.}
+\item[RQ4] How do concentration, meaningful diversification, and turnover relate to net realized portfolio returns and downside risk? \newin{(descriptive)}
+\sam{Para tornar RQ4 inferencial: regress\~ao do retorno por execu\c{c}\~ao em $\Delta H$, turnover e concentra\c{c}\~ao, com efeito aleat\'orio de configura\c{c}\~ao.}
 \end{description}
 
 The primary exploratory behavioral hypothesis is
@@ -227,20 +266,20 @@ H_{1}:\quad \operatorname{median}_{s}\left[\Delta H_{Q,s}-\Delta H_{C,s}\right]\
 \label{eq:hyp}
 \end{equation}
 where $s$ indexes matched training seeds and $\Delta H$ denotes the early-to-late reduction in normalized Shannon entropy calculated from the portfolio allocation. The null hypothesis is that the paired difference is symmetrically centered on zero. We also examine the directional possibility that quantum policies exhibit a larger reduction, without presupposing it. Secondary hypotheses concern meaningful multi-asset allocation frequency, incidence of persistent concentration, turnover, and financial outcomes. The primary window definition was selected after exploratory inspection of the allocation heatmaps and is therefore \emph{post hoc}, not preregistered.
-\sam{\textbf{Precisa de confirma\c{c}\~ao no c\'odigo.} Por que a entropia muda durante a avalia\c{c}\~ao? Se a pol\'itica est\'a congelada, $\Delta H$ reflete s\'o mudan\c{c}a de entrada. Se h\'a aprendizado online no teste (padr\~ao do \texttt{test} do RLPortfolio), $\Delta H$ \'e din\^amica de treino, e isso precisa estar escrito aqui. Sugest\~ao adicional: curva de $\Delta\Delta H$ em fun\c{c}\~ao do tamanho da janela (an\'alise de especifica\c{c}\~ao).}
+\sam{\textbf{Precisa de confirma\c{c}\~ao no c\'odigo.} Por que a entropia muda durante a avalia\c{c}\~ao? Pol\'itica congelada $\Rightarrow$ $\Delta H$ reflete s\'o a entrada; aprendizado online no teste (padr\~ao do RLPortfolio) $\Rightarrow$ $\Delta H$ \'e din\^amica de treino. Escrever explicitamente.}
 
 \section{Methodology}
 \label{sec:method}
 \subsection{Experimental framework and financial dataset}
-We use the RLPortfolio \texttt{PortfolioOptimizationEnv} and \texttt{EpisodicPolicyGradient} implementation, with an EI3-derived policy backbone. The original universe consists of ten Brazilian equities plus a cash position. The ten equities are ABEV3, BBAS3, BBDC4, ITUB4, LREN3, PETR4, PRIO3, RENT3, VALE3 and WEGE3. A second universe excludes PRIO3, leaving nine equities plus cash. Daily prices were retrieved from Yahoo Finance; close, high and low prices are the input features.
-\sam{Informar data de coleta e se os pre\c{c}os s\~ao ajustados por proventos. Justificar o crit\'erio de escolha dos 10 ativos (por exemplo, liquidez ou composi\c{c}\~ao do IBOV em 2016); se a cesta foi escolhida conhecendo o desempenho posterior de PRIO3, h\'a vi\'es de sele\c{c}\~ao.} A per-ticker \texttt{GroupByScaler} is fitted to training data, and the environment uses \texttt{by\_last\_close} state normalization. The observation window contains 50 trading days.
+We use the RLPortfolio \texttt{PortfolioOptimizationEnv} and \texttt{EpisodicPolicyGradient} implementation, with an EI3-derived policy backbone. The original universe consists of ten Brazilian equities plus a cash position. The ten equities are ABEV3, BBAS3, BBDC4, ITUB4, LREN3, PETR4, PRIO3, RENT3, VALE3 and WEGE3. A second universe excludes PRIO3, leaving nine equities plus cash. \oldin{The raw source is the local \texttt{tickers\_16y\_Replica.csv} dataset, built from real Brazilian Stock market data retrieved using YahooFinance API; close, high, and low prices are the input features.} \newin{Daily prices were retrieved from Yahoo Finance; close, high and low prices are the input features.}
+\sam{Informar data de coleta e ajuste por proventos. Justificar o crit\'erio de escolha dos 10 ativos (vi\'es de sele\c{c}\~ao se PRIO3 foi escolhida conhecendo o desempenho).} A per-ticker \texttt{GroupByScaler} is fitted to training data, and the environment uses \texttt{by\_last\_close} state normalization. The observation window contains 50 trading days.
 \fernando{Is it necessary to mention how the seeds were generated?}
 
-The training subset is selected by $\texttt{2017-01-01}\leq t<\texttt{2019-12-31}$ and the test subset by $\texttt{2020-01-01}\leq t<\texttt{2020-12-31}$. The stored daily metrics span March 13 through December 30, 2020 (199 records per run); the initial 50-day observation window explains why the exported evaluation trajectory does not begin in January. Initial wealth is BRL~100,000. This is one historical evaluation path, not 20 independent market histories. Because the observation window consumes the first 50 trading days of the test subset, the evaluation starts immediately after the March 2020 market crash, so the early window coincides with the most volatile part of the period.
-\sam{\textbf{Precisa de experimento.} Alimentar a janela com os \'ultimos 50 dias de 2019 para a avalia\c{c}\~ao come\c{c}ar em janeiro, e reportar as duas vers\~oes.}
+The training subset is selected by $\texttt{2017-01-01}\leq t<\texttt{2019-12-31}$ and the test subset by $\texttt{2020-01-01}\leq t<\texttt{2020-12-31}$. The stored daily metrics span March 13 through December 30, 2020 (199 records per run); the initial 50-day observation window explains why the exported evaluation trajectory does not begin in January. Initial wealth is BRL~100,000. This is one historical evaluation path, not 20 independent market histories. \newin{Because the observation window consumes the first 50 trading days of the test subset, the evaluation starts immediately after the March 2020 market crash, so the early window coincides with the most volatile part of the period.}
+\sam{\textbf{Precisa de experimento.} Alimentar a janela com os \'ultimos 50 dias de 2019 e reportar as duas vers\~oes.}
 
 \paragraph{Validation limitation.} The inspected training worker passes \texttt{env\_test} as \texttt{val\_env} during training. We therefore do not claim that the 2020 period was an untouched test set. The exact effect of validation on checkpoint selection or parameter updates requires confirmation from the installed RLPortfolio version.
-\sam{\textbf{Bloqueante para submiss\~ao.} Refazer com valida\c{c}\~ao separada (por exemplo, treino 2017--2019-S1, valida\c{c}\~ao 2019-S2, teste 2020) e, idealmente, avalia\c{c}\~ao walk-forward em 2021--2024, o que tamb\'em responde \`a cr\'itica do caminho de mercado \'unico.}
+\sam{\textbf{Bloqueante.} Refazer com valida\c{c}\~ao separada (treino 2017--2019-S1, valida\c{c}\~ao 2019-S2, teste 2020) e, idealmente, walk-forward 2021--2024.}
 \fernando{THIS MUST BE VERIFIED. Can we justify the usage of online learning? Whats the impact of it?}
 \fernando{INCLUDE Asset performance graph here over 2020. We need to decide if we will start from march or january (Best performing asset changes)}
 
@@ -262,8 +301,8 @@ The evaluation environment uses the default iterative TRF model. Its fixed-point
 \end{equation}
 iterated to a change below $10^{-10}$. 
 \fernando{Both equations need to be confirmed in RLPortfolio source code}
-Cash carries no commission. The approximate model is computationally cheaper; both architectures share the same training and evaluation cost models, so the training/evaluation mismatch does not bias the architecture contrast.
-\sam{Opcional: sensibilidade a $c\in\{0,\,0.001,\,0.0025,\,0.005\}$ em uma configura\c{c}\~ao.} The exported \texttt{turnover} is one-half the $\ell_1$ distance between consecutive target allocations, not necessarily executed traded notional after price drift. We report a version excluding the initial cash deployment.
+\oldin{The approximate model is computationally cheaper; both architectures share the same training and evaluation cost models.} \newin{Cash carries no commission. The approximate model is computationally cheaper; both architectures share the same training and evaluation cost models, so the training/evaluation mismatch does not bias the architecture contrast.}
+\sam{Opcional: sensibilidade a $c\in\{0,\,0.001,\,0.0025,\,0.005\}$.} The exported \texttt{turnover} is one-half the $\ell_1$ distance between consecutive target allocations, not necessarily executed traded notional after price drift. We report a version excluding the initial cash deployment.
 
 \subsection{Shared policy architecture and classical control}
 Both modified policies retain the shared EI3-derived convolutional feature extractor and introduce three stages before the final softmax: an input projection to latent dimension $D$, a $D$-dimensional trainable core, and an output projection to $K$ portfolio logits. Figure~\ref{fig:arquitetura} shows the shared architecture and the two core implementations. Denoting the convolutional features by $\mathbf h_t$,
@@ -272,17 +311,17 @@ Both modified policies retain the shared EI3-derived convolutional feature extra
 \mathbf u_t&=f_{\mathrm{core}}(\mathbf z_t)\in\mathbb R^D,\\
 \mathbf w_t&=\operatorname{softmax}(f_{\mathrm{out}}(\mathbf u_t)).
 \end{align}
-The classical core is $f_C(\mathbf z)=\operatorname{ReLU}(W_C\mathbf z+\mathbf b_C)$ with $D^2+D$ trainable parameters. The quantum core uses $4D$ trainable rotation angles under the two-layer circuit described below; at $D=13$ this is 52 parameters against 182 for the classical core.
-\sam{\textbf{Precisa de experimento.} (a) Cl\'assico com par\^ametros pareados ($\approx4D$; camada diagonal ou de posto baixo); (b) ablation sem n\'ucleo (identidade). Adicionar tabela de recursos: par\^ametros totais, qubits, CNOTs, profundidade, avalia\c{c}\~oes de circuito, tempo de parede.} \fernando{TODO: Needs review}\fernando{This is a structurally controlled replacement, but not a parameter-count- or optimizer-matched comparison}. The original EI3 policy motivates the architecture; the present comparative results concern the two modified policies. The classical core is initialised with weights drawn from $U(-\pi/4,\pi/4)$ and zero biases, and the circuit angles from $\mathcal{N}(0,0.1^2)$; the remaining layers use the default PyTorch initialisation.
+The classical core is $f_C(\mathbf z)=\operatorname{ReLU}(W_C\mathbf z+\mathbf b_C)$ with $D^2+D$ trainable parameters. The quantum core uses $4D$ trainable rotation angles under the two-layer circuit described below. \newin{At $D=13$ this is 52 parameters against 182 for the classical core.}
+\sam{\textbf{Precisa de experimento.} Cl\'assico com $\approx4D$ par\^ametros e ablation sem n\'ucleo. Tabela de recursos (par\^ametros, qubits, CNOTs, avalia\c{c}\~oes, tempo).} \fernando{TODO: Needs review}\fernando{This is a structurally controlled replacement, but not a parameter-count- or optimizer-matched comparison}. The original EI3 policy motivates the architecture; the present comparative results concern the two modified policies. The classical core is initialised with weights drawn from $U(-\pi/4,\pi/4)$ and zero biases, and the circuit angles from $\mathcal{N}(0,0.1^2)$; the remaining layers use the default PyTorch initialisation.
 
 \subsection{Variational quantum core and gradient estimation}
 \label{subsec:qcore}
-The quantum core uses $D$ qubits and two data-reuploading layers. Each layer applies $R_Y(z_j)$ for input encoding, followed by trainable $R_Y(\theta^y_{\ell j})$ and $R_Z(\theta^z_{\ell j})$ rotations, then a linear nearest-neighbor chain of CNOT gates $\mathrm{CX}_{j,j+1}$. The total number of CNOT gates is $2(D-1)$. The output consists of $D$ Pauli-$Z$ expectation values,
+The quantum core uses $D$ qubits and two data-reuploading layers. \oldin{Each layer applies $R_y(x_j)$ for input encoding, followed by trainable $R_y(\theta^y_{\ell j})$ and $R_z(\theta^z_{\ell j})$ rotations} \newin{Each layer applies $R_Y(z_j)$ for input encoding, followed by trainable $R_Y(\theta^y_{\ell j})$ and $R_Z(\theta^z_{\ell j})$ rotations}, then a linear nearest-neighbor chain of CNOT gates $\mathrm{CX}_{j,j+1}$. The total number of CNOT gates is $2(D-1)$. The output consists of $D$ Pauli-$Z$ expectation values,
 \begin{equation}
 q_j(\mathbf z,\boldsymbol\theta)=\langle0|U^\dagger(\mathbf z,\boldsymbol\theta)Z_jU(\mathbf z,\boldsymbol\theta)|0\rangle.
 \end{equation}
 The implementation uses Qiskit \texttt{EstimatorQNN} with noiseless statevector estimation (\texttt{StatevectorEstimator}, with an Aer statevector \texttt{EstimatorV2} fallback). SPSA estimates quantum gradients with perturbation magnitude $\epsilon=0.05$ and SPSA batch size one. \fernando{I feel this could be reduced.}\fernando{The inspected policy constructor defaults to SPSA seed 42, which overrides the QNN helper's default 1234 unless explicitly changed. Unless overridden by the worker, the same SPSA perturbation sequence is therefore used in every quantum run, which may reduce the run-to-run diversity of the quantum policies.} Input gradients are enabled so that the classical projections can be trained end-to-end. No finite-shot or hardware-noise claim is made. In the quantum policy, SPSA estimates both the circuit-parameter gradients and the gradients propagated to the upstream classical layers, whereas the classical policy is trained entirely by exact backpropagation; the two policies therefore differ in the gradient signal received by the shared layers, a confound addressed in the Discussion.
-\sam{\textbf{Precisa de experimento -- confundidor principal.} (1) Rodar $D=6$, $B\in\{8,20\}$ com gradiente exato (parameter-shift/adjoint, vi\'avel em statevector). (2) Corrigir a semente SPSA fixa (42) para semente por execu\c{c}\~ao: as bandas mais estreitas do qu\^antico podem ser artefato da mesma sequ\^encia de perturba\c{c}\~oes. Refazer os testes de vari\^ancia (Levene/Brown--Forsythe).}
+\sam{\textbf{Precisa de experimento -- confundidor principal.} (1) $D=6$, $B\in\{8,20\}$ com gradiente exato (parameter-shift/adjoint). (2) Semente SPSA por execu\c{c}\~ao (hoje fixa em 42): as bandas mais estreitas do qu\^antico podem ser artefato. Refazer testes de vari\^ancia.}
 \begin{figure*}
     \centering
     \includegraphics[width=\linewidth]{new_version_paper/images/0_overview_t1_preview.png}
@@ -291,28 +330,28 @@ The implementation uses Qiskit \texttt{EstimatorQNN} with noiseless statevector 
 \end{figure*}
 
 \subsection{Training protocol and paired experimental design}
-The training protocol consists of 50 training episodes, learning rate $5\times10^{-5}$, replay sample bias 0.5, and Dirichlet action noise. \fernando{Review language in following:}\fernando{The \texttt{val\_period} argument is 10 and \texttt{val\_gradient\_steps} is 30; the latter is not the number of ordinary training gradient steps.}
+\oldin{The training protocol is composed by 50 training episodes} \newin{The training protocol consists of 50 training episodes}, learning rate $5\times10^{-5}$, replay sample bias 0.5, and Dirichlet action noise. \fernando{Review language in following:}\fernando{The \texttt{val\_period} argument is 10 and \texttt{val\_gradient\_steps} is 30; the latter is not the number of ordinary training gradient steps.}
 
-The original-universe experiments use $D\in\{2,6,11,13\}$ and $B\in\{8,20\}$, except that $D=13$ is evaluated only with $B=8$. Additional original-universe runs use $D=6,B=50$. The reduced-universe experiments use $D=6,B\in\{8,20,50\}$. Both classical and quantum policies are evaluated in each configuration, yielding 11 matched classical--quantum pairs (22 configurations) in total.
-\sam{Desenho n\~ao fatorial. Completar a grade $D\in\{2,6,11,13\}\times B\in\{8,20,50\}$ (e ao menos $D=2,11$ no universo reduzido) permitiria o modelo de intera\c{c}\~ao.}
+The original-universe experiments use $D\in\{2,6,11,13\}$ and $B\in\{8,20\}$, except that $D=13$ is evaluated only with $B=8$. Additional original-universe runs use $D=6,B=50$. The reduced-universe experiments use $D=6,B\in\{8,20,50\}$. Both classical and quantum policies are evaluated in each configuration, \oldin{yielding 22 configurations in total.} \newin{yielding 11 matched classical--quantum pairs (22 configurations) in total.}
+\sam{Desenho n\~ao fatorial: completar $D\in\{2,6,11,13\}\times B\in\{8,20,50\}$.}
 
 Each configuration was repeated with the same ordered set of 20 seeds, assigned in sequence by \texttt{launch\_parallel\_workers.sh}. The runs are paired through the seeds, reflecting that run $s$ corresponds to seed $s$ in every configuration, enabling matched-seed comparisons. Matched seed identifiers do not imply identical random-number streams or equivalent initial parameters across architectures.
-\sam{Documentar como as sementes s\~ao geradas e propagadas (torch, numpy, ambiente, ru\'ido Dirichlet, SPSA). Como o pareamento \'e fraco, reportar tamb\'em Mann--Whitney n\~ao pareado como sensibilidade.}
+\sam{Documentar a propaga\c{c}\~ao das sementes (torch, numpy, ambiente, Dirichlet, SPSA). Reportar Mann--Whitney n\~ao pareado como sensibilidade.}
 
 \subsection{Evaluation records and financial metrics}
-The analysis uses 87,560 run-day records (440 runs, 199 days each). We verify the allocation simplex and the consistency of the recorded simple daily return with adjacent wealth values,
+\oldin{The analysis uses two consolidated files, \texttt{merged\_complete\_csv\_freq\_withPRIO.csv} and \texttt{merged\_complete\_csv\_freq\_noPRIO.csv}, containing 87,560 run-day records (440 runs, 199 days each).} \newin{The analysis uses 87,560 run-day records (440 runs, 199 days each).} We verify the allocation simplex and the consistency of the recorded simple daily return with adjacent wealth values,
 \begin{equation}
 R_t=\frac{V_t}{V_{t-1}}-1.
 \end{equation}
-Per-run cumulative return is $V_T/V_0-1$. Annualized volatility is $\sqrt{252}\,\operatorname{sd}(R_t)$, and the descriptive annualized Sharpe ratio is $\sqrt{252}\,\overline R/\operatorname{sd}(R_t)$ using zero risk-free return. Maximum drawdown is $\min_t(V_t/\max_{s\le t}V_s-1)$. We report these as run-level summaries, not daily observations treated as independent replicates. As references, we report single-asset buy-and-hold portfolios from the first decision date, with the same commission on the initial purchase: PRIO3, WEGE3 and BBAS3 reach 375.0, 219.8 and 108.8 thousand BRL, respectively. A BRL-denominated risk-free benchmark (e.g., CDI) is not included; the zero-rate Sharpe ratio is therefore descriptive only.
-\sam{\textbf{Precisa de dados.} Baselines: 1/N com rebalanceamento, CDI, Ibovespa, ``comprar o melhor ativo do treino'' (momentum ing\^enuo) e EI3 original. Sem os dois \'ultimos o revisor dir\'a que as pol\'iticas s\~ao s\'o momentum.}
+Per-run cumulative return is $V_T/V_0-1$. Annualized volatility is $\sqrt{252}\,\operatorname{sd}(R_t)$, and the descriptive annualized Sharpe ratio is $\sqrt{252}\,\overline R/\operatorname{sd}(R_t)$ using zero risk-free return. Maximum drawdown is $\min_t(V_t/\max_{s\le t}V_s-1)$. We report these as run-level summaries, not daily observations treated as independent replicates. As references, we report single-asset buy-and-hold portfolios from the first decision date, with the same commission on the initial purchase: PRIO3, WEGE3 and BBAS3 reach 375.0, 219.8 and 108.8 thousand BRL, respectively. A BRL-denominated risk-free benchmark (e.g., CDI) is not included. \newin{The zero-rate Sharpe ratio is therefore descriptive only.}
+\sam{\textbf{Precisa de dados.} Baselines: 1/N, CDI, Ibovespa, ``comprar o melhor ativo do treino'' e EI3 original.}
 
 \subsection{Portfolio entropy, diversification frequency, and concentration}
 For $K$ positions, normalized Shannon entropy \cite{shannon1948} is
 \begin{equation}
 H_t^{\mathrm{norm}}=-\frac{\sum_{i=0}^{K-1}w_{t,i}\log w_{t,i}}{\log K},\qquad 0\le H_t^{\mathrm{norm}}\le1.
 \end{equation}
-The effective number of positions is $\exp(-\sum_i w_{t,i}\log w_{t,i})$. Because $K$ is 11 in the original universe and 10 in the reduced one, normalized entropies are not directly comparable across universes. Mean entropy alone can obscure transient diversification, so we define the primary temporal contrast
+The effective number of positions is $\exp(-\sum_i w_{t,i}\log w_{t,i})$. \newin{Because $K$ is 11 in the original universe and 10 in the reduced one, normalized entropies are not directly comparable across universes.} Mean entropy alone can obscure transient diversification, so we define the primary temporal contrast
 \begin{equation}
 \Delta H_s=\underbrace{\frac1{20}\sum_{t=2}^{21}H_{s,t}^{\mathrm{norm}}}_{H_{\mathrm{early},s}}-\underbrace{\frac1{100}\sum_{t=T-99}^{T}H_{s,t}^{\mathrm{norm}}}_{H_{\mathrm{late},s}}.
 \label{eq:deltaH}
@@ -335,15 +374,15 @@ R^{\mathrm{post}}_{t_c,k}=V_{t_c+k}/V_{t_c}-1.
 Events without enough subsequent observations have missing forward returns. Forward returns are descriptive and are not evidence of predictive alpha absent matched asset and market benchmarks.
 
 \subsection{Statistical inference and multiplicity}
-The inferential unit is the trained run ($n=20$ per architecture and configuration). For each continuous outcome $M$, we compute $d_s=M_{Q,s}-M_{C,s}$ and apply a two-sided paired Wilcoxon signed-rank test. For the binary sustained-concentration event, we use an exact paired McNemar test. We apply Holm family-wise error correction across the 11 matched architecture contrasts \emph{within each outcome family}. These corrections do not cover the entire exploratory search over outcomes and windows. We report arithmetic mean effects for interpretability, but the signed-rank test is not a direct test of the difference in means. The repeated seeds quantify training variability conditional on the common 2020 market path.
-\sam{\textbf{Precisa de an\'alise.} Reportar tamanho de efeito com IC (Hodges--Lehmann + bootstrap, ou rank-biserial) e considerar um modelo misto $\Delta H\sim\text{core}\times(D+B+\text{universo})+(1|\text{seed})$. Declarar quantas fam\'ilias de m\'etricas foram examinadas no total.}
+The inferential unit is the trained run ($n=20$ per architecture and configuration). For each continuous outcome $M$, we compute $d_s=M_{Q,s}-M_{C,s}$ and apply a two-sided paired Wilcoxon signed-rank test. For the binary sustained-concentration event, \oldin{an exact paired McNemar test is preferable.} \newin{we use an exact paired McNemar test.} We apply Holm family-wise error correction across the 11 matched architecture contrasts \emph{within each outcome family}. These corrections do not cover the entire exploratory search over outcomes and windows. We report arithmetic mean effects for interpretability, but the signed-rank test is not a direct test of the difference in means. The repeated seeds quantify training variability conditional on the common 2020 market path.
+\sam{\textbf{Precisa de an\'alise.} Tamanho de efeito com IC (Hodges--Lehmann + bootstrap) e modelo misto $\Delta H\sim\text{core}\times(D+B+\text{universo})+(1|\text{seed})$.}
 
 \section{Results}
 \label{sec:results}
-\sam{Reordenar a se\c{c}\~ao conforme a narrativa: (1) converg\^encia para o vencedor do treino e benchmarks (hoje em V-F e nas legendas); (2) robustez ao universo (V-E); (3) assinatura de entropia (V-B, V-C); (4) $D$/$B$ e eventos. N\~ao reordenei para n\~ao quebrar refer\^encias cruzadas enquanto as figuras novas n\~ao existem.}
+\sam{Reordenar conforme a narrativa: (1) converg\^encia para o vencedor do treino + benchmarks; (2) universo; (3) entropia; (4) $D$/$B$ e eventos. N\~ao reordenei enquanto as figuras novas n\~ao existem.}
 \subsection{Overview of financial and behavioral outcomes}
-Table~\ref{tab:all} presents mean per-run outcomes for every configuration. The full experimental design contains 22 configurations with 20 runs each. Entropy and active-position metrics describe allocation behavior, whereas returns and Sharpe ratios describe the realized consequences on the single 2020 market path. Table~\ref{tab:resultados} complements Table~\ref{tab:all} with the across-run spread and range of the final portfolio value for the 18 configurations with $B\in\{8,20\}$.
-\sam{Incluir as 4 configura\c{c}\~oes com $B=50$ e a mediana/IQR na Tabela~II (mediana = 375,0 em v\'arias linhas \'e o dado mais informativo). Contar quantas execu\c{c}\~oes terminam a $<$1\% do buy-and-hold do ativo dominante.}
+Table~\ref{tab:all} presents mean per-run outcomes for every configuration. The full experimental design contains 22 configurations with 20 runs each. Entropy and active-position metrics describe allocation behavior, whereas returns and Sharpe ratios describe the realized consequences on the single 2020 market path. Table~\ref{tab:resultados} complements Table~\ref{tab:all} \oldin{with the across-run spread and range of the final portfolio value and Sharpe ratio for the 18 configurations} \newin{with the across-run spread and range of the final portfolio value for the 18 configurations}
+\sam{Incluir as linhas $B=50$ e mediana/IQR na Tabela~II; contar execu\c{c}\~oes a $<$1\% do buy-and-hold do ativo dominante.} with $B\in\{8,20\}$.
 
 
 
@@ -359,7 +398,7 @@ $F_{0.1}$ and $F_{\ge2}$ are percentages of days.
 Turnover excludes initial deployment and is the mean daily one-way turnover (fraction of portfolio value).
 $\bar H$, $F_{0.1}$ and $F_{\ge2}$ are averaged over all 199 records,
 including the initial all-cash state.
-Events counts runs with a sustained-concentration event. Normalized entropy uses $K=11$ (original) and $K=10$ (reduced).
+Events counts runs with a sustained-concentration event. \newin{Normalized entropy uses $K=11$ (original) and $K=10$ (reduced).}
 }
 \label{tab:all}
 
@@ -403,10 +442,50 @@ Original & 13 & 8 & Quantum & 0.011 & 0.048 & 2.8 & 2.0 & 265.7 & 2.15 & -43.4 &
 \end{adjustbox}
 
 \end{table*}\endgroup
-\sam{Note-se que $\Delta H$ cl\'assico \'e $\approx0$ em quase todas as configura\c{c}\~oes: o contraste vem do qu\^antico come\c{c}ar mais difuso, n\~ao do cl\'assico deixar de concentrar. Incorporei isso no texto da Se\c{c}.~V-B. Atendi ao REVIEW: Sharpe retirado da Tabela~II.}
 
-\begin{table*}[t]
-\caption{Final portfolio value by configuration, over 20 runs. $D$: number of neurons (classical) or qubits (quantum); $B$: training batch size; Quantum-RU: data re-uploading circuit. The final value is given in thousands of BRL, with an initial capital of 100; s.d.\ is the standard deviation across runs. Bold marks the highest mean in each block. For reference, buying and holding PRIO3, WEGE3 and BBAS3 from the first decision date yields 375.0, 219.8 and 108.8 thousand BRL, respectively.}
+\critic{Deixar apenas o FV, desvio, minimo e max. TIRAR SHARPE}
+\sam{Atendido: a Tabela~II antiga (OLD, em vermelho) foi mantida abaixo e a nova (NEW, sem Sharpe) vem em seguida.}
+
+\begin{table*}[t]\color{red}
+\caption{\textbf{[OLD]} Final portfolio value and Sharpe ratio by configuration, over 20 runs. $D$: number of neurons (classical) or qubits (quantum); $B$: training batch size; Quantum-RU: data re-uploading circuit. The final value is given in thousands of BRL, with an initial capital of 100; s.d.\ is the standard deviation across runs. The Sharpe ratio is computed for each run from the 198 simple daily portfolio returns, annualized by $\sqrt{252}$ with a zero risk-free rate, and then summarized across runs. Bold marks the highest mean in each block. For reference, buying and holding PRIO3, WEGE3 and BBAS3 from the first decision date yields 375.0, 219.8 and 108.8 thousand BRL, respectively.}
+
+\centering
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+ & & & \multicolumn{3}{c}{Final value ($\times 10^3$ BRL)} & \multicolumn{3}{c}{Sharpe ratio} \\
+\cmidrule(lr){4-6} \cmidrule(lr){7-9}
+Model & $D$ & $B$ & Mean $\pm$ s.d. & Min. & Max. & Mean $\pm$ s.d. & Min. & Max. \\
+\midrule
+\multicolumn{9}{l}{\textit{Original universe}} \\
+Classical  & 2  & 8  & $299.75 \pm 73.75$ & 108.81 & 375.01 & $1.994 \pm 0.366$ & 0.481 & 2.166 \\
+Classical  & 2  & 20 & $337.78 \pm 37.12$ & 260.85 & 375.01 & $\mathbf{2.185} \pm 0.032$ & 2.143 & 2.272 \\
+Classical  & 6  & 8  & $350.19 \pm 49.99$ & 228.00 & 375.01 & $2.115 \pm 0.118$ & 1.694 & 2.166 \\
+Classical  & 6  & 20 & $351.25 \pm 46.09$ & 235.89 & 435.73 & $2.157 \pm 0.177$ & 1.659 & 2.539 \\
+Classical  & 11 & 8  & $357.43 \pm 48.96$ & 221.12 & 432.12 & $2.119 \pm 0.180$ & 1.599 & 2.522 \\
+Classical  & 11 & 20 & $313.98 \pm 78.58$ & 98.10  & 406.67 & $1.942 \pm 0.446$ & 0.343 & 2.468 \\
+Classical  & 13 & 8  & $365.34 \pm 18.82$ & 316.22 & 392.36 & $2.165 \pm 0.046$ & 2.020 & 2.273 \\
+\addlinespace
+Quantum-RU & 2  & 8  & $330.07 \pm 59.99$ & 150.76 & 374.72 & $2.059 \pm 0.261$ & 1.109 & 2.288 \\
+Quantum-RU & 2  & 20 & $358.43 \pm 22.97$ & 297.49 & 377.31 & $2.151 \pm 0.052$ & 1.997 & 2.249 \\
+Quantum-RU & 6  & 8  & $356.89 \pm 25.30$ & 304.60 & 375.01 & $2.148 \pm 0.038$ & 2.016 & 2.198 \\
+Quantum-RU & 6  & 20 & $\mathbf{369.79} \pm 12.12$ & 332.06 & 385.81 & $2.171 \pm 0.036$ & 2.099 & 2.300 \\
+Quantum-RU & 11 & 8  & $363.80 \pm 27.34$ & 279.56 & 375.01 & $2.148 \pm 0.054$ & 1.928 & 2.166 \\
+Quantum-RU & 11 & 20 & $369.04 \pm 15.58$ & 320.62 & 375.01 & $2.161 \pm 0.021$ & 2.075 & 2.174 \\
+Quantum-RU & 13 & 8  & $365.70 \pm 24.26$ & 274.13 & 375.01 & $2.153 \pm 0.049$ & 1.942 & 2.166 \\
+\midrule
+\multicolumn{9}{l}{\textit{Without PRIO3}} \\
+Classical  & 6  & 8  & $115.34 \pm 11.47$ & 108.64 & 140.35 & $0.606 \pm 0.219$ & 0.474 & 1.078 \\
+Classical  & 6  & 20 & $205.43 \pm 22.56$ & 129.97 & 219.82 & $1.958 \pm 0.334$ & 0.819 & 2.120 \\
+Quantum-RU & 6  & 8  & $110.40 \pm 3.08$  & 108.81 & 119.91 & $0.512 \pm 0.060$ & 0.481 & 0.700 \\
+Quantum-RU & 6  & 20 & $\mathbf{208.76} \pm 16.31$ & 165.19 & 219.82 & $\mathbf{2.003} \pm 0.195$ & 1.383 & 2.120 \\
+\bottomrule
+\end{tabular}
+
+\end{table*}
+
+\begin{table*}[t]\color{blue}
+\caption{\textbf{[SB -- NEW]} Final portfolio value by configuration, over 20 runs. $D$: number of neurons (classical) or qubits (quantum); $B$: training batch size; Quantum-RU: data re-uploading circuit. The final value is given in thousands of BRL, with an initial capital of 100; s.d.\ is the standard deviation across runs. Bold marks the highest mean in each block. For reference, buying and holding PRIO3, WEGE3 and BBAS3 from the first decision date yields 375.0, 219.8 and 108.8 thousand BRL, respectively.}
 \label{tab:resultados}
 \centering
 \small
@@ -446,8 +525,8 @@ Quantum-RU & 6 & 20 & $\mathbf{208.76} \pm 16.31$ & 165.19 & 219.82 \\
 
 
 \subsection{Primary finding: architecture-associated temporal entropy reduction}
-The mean quantum-minus-classical entropy-transition effect is positive in all 11 configurations (Table~\ref{tab:tests}). Nine of 11 two-sided paired Wilcoxon comparisons retain $p_{\mathrm{Holm}}<0.05$ across the entropy-transition family. This is the most consistent behavioral finding across configurations. It is not equivalent to greater diversification over the entire evaluation period: classical policies often maintain more meaningful multi-position exposure on average. Table~\ref{tab:all} also shows that the classical $\Delta H$ is close to zero in almost every configuration, so the contrast arises mainly because the quantum policies start the evaluation with more diffuse allocations, not because the classical policies fail to concentrate.
-\sam{\textbf{Precisa de figuras novas.} (1) Entropia ao longo do tempo por arquitetura, com IQR das 20 seeds e janelas marcadas -- \'e a figura que sustenta o achado principal e n\~ao existe hoje. (2) Forest plot de $\Delta\Delta H$ com IC. Traduzir a magnitude (0,014--0,195) em n\'umero efetivo de posi\c{c}\~oes.}
+The mean quantum-minus-classical entropy-transition effect is positive in all 11 configurations (Table~\ref{tab:tests}). Nine of 11 two-sided paired Wilcoxon comparisons retain $p_{\mathrm{Holm}}<0.05$ across the entropy-transition family. This is the most consistent behavioral finding across configurations. It is not equivalent to greater diversification over the entire evaluation period: classical policies often maintain more meaningful multi-position exposure on average. \newin{Table~\ref{tab:all} also shows that the classical $\Delta H$ is close to zero in almost every configuration, so the contrast arises mainly because the quantum policies start the evaluation with more diffuse allocations, not because the classical policies fail to concentrate.}
+\sam{\textbf{Precisa de figuras novas.} Entropia ao longo do tempo com IQR (sustenta o achado principal) e forest plot de $\Delta\Delta H$ com IC.}
 
 The effect is stable to two alternative exploratory window definitions: 10 early/50 late and 30 early/100 late observations each also yield nine of 11 Holm-significant comparisons. Because these windows were chosen after inspecting the data, the evidence remains exploratory rather than confirmatory. Figure~\ref{fig:heatmap_cq_6b8} illustrates the pattern at $D=6$, $B=8$: the mean quantum weight on PRIO3 approaches one after the first weeks, whereas the classical mean weight remains close to 0.9 because four of the 20 classical runs keep part of the capital in other assets.
 
@@ -495,7 +574,7 @@ Reduced & 6 & 8 & 0.1420 & 0.0005 & -4.9 & 1.000 & -0.0009 & 1.000 & 16/20 & 0.1
 Reduced & 6 & 20 & 0.0888 & 0.0003 & +3.3 & 1.000 & 0.0159 & 1.000 & 16/19 & 0.375 \\
 Reduced & 6 & 50 & 0.1398 & 0.0023 & -11.8 & 1.000 & 0.0225 & 1.000 & 16/19 & 0.375 \\
 Original & 2 & 8 & 0.1585 & 0.0119 & +30.3 & 1.000 & 0.0320 & 1.000 & 9/16 & 0.065 \\
-Original & 2 & 20 & 0.1268 & $<10^{-4}$ & +20.7 & 1.000 & 0.0075 & 1.000 & 9/18 & 0.004 \\
+Original & 2 & 20 & 0.1268 & \oldin{0.0000}\newin{$<10^{-4}$} & +20.7 & 1.000 & 0.0075 & 1.000 & 9/18 & 0.004 \\
 Original & 6 & 8 & 0.1954 & 0.0004 & +6.7 & 1.000 & 0.0016 & 0.696 & 17/20 & 0.250 \\
 Original & 6 & 20 & 0.0759 & 0.0211 & +18.5 & 0.836 & -0.0054 & 0.696 & 17/20 & 0.250 \\
 Original & 6 & 50 & 0.0144 & 0.0362 & +41.8 & 1.000 & -0.0072 & 1.000 & 17/20 & 0.250 \\
@@ -509,18 +588,18 @@ Original & 13 & 8 & 0.0429 & 0.2462 & +0.4 & 1.000 & 0.0070 & 1.000 & 20/19 & 1.
 \end{adjustbox}
 
 \end{table*}\endgroup
-\sam{Tabela~III: adicionar $p$ n\~ao ajustado e IC do efeito.}
 
 \subsection{Latent dimension and batch-size sensitivity}
+\sam{Tabela~III: adicionar $p$ n\~ao ajustado e IC do efeito.}
 Within the original universe, mean entropy generally declines with increasing $D$ in both architectures, consistent with increasingly concentrated outputs. At batch size 8, classical mean entropy falls from 0.3083 at $D=2$ to 0.0015 at $D=13$; quantum mean entropy falls from 0.1151 to 0.0106. These are configuration-level associations, not isolated causal effects of representation size. An interaction model for the balanced subset $D\in\{2,6,11\}$, $B\in\{8,20\}$ is left for future work; $D=13$ and $B=50$ are reported as non-factorial comparisons. Figures~\ref{fig:valor_cq_b8}--\ref{fig:valor_c_larguras} show the mean portfolio-value trajectories by latent dimension and batch size.
 
 \begin{figure}
     \centering
     \includegraphics[width=\linewidth]{new_version_paper/images/01_classico_x_quantico_2-6-11_b8.png}
-    \caption{Portfolio value over the 2020 evaluation window for the classical (shades of red) and quantum (shades of blue) models with $D=2$, 6 and 11 neurons or qubits, trained with $B=8$. Lines show the mean of 20 runs and bands show $\pm1$ standard deviation; the initial capital is BRL~100,000. All curves share the same shape, determined by the trajectory of PRIO3, the dominant asset in 118 of the 120 runs, and they separate mainly at the end of the period, when PRIO3 appreciates sharply. The final means are 363.8 thousand BRL (quantum, $D=11$), 357.4 thousand (classical, $D=11$), 356.9 thousand (quantum, $D=6$), 350.2 thousand (classical, $D=6$), 330.1 thousand (quantum, $D=2$) and 299.7 thousand (classical, $D=2$); complete values are given in Table~\ref{tab:resultados}. At every width, the quantum mean is higher and the band narrower; the largest difference occurs at $D=2$. Because the final values are bimodal (most runs at the PRIO3 buy-and-hold value, a few well below), the $\pm1$ s.d.\ bands should be read as a summary of spread, not as an interval.}
-\sam{Antes de afirmar ``band narrower'', corrigir a semente SPSA. Preferir mediana + IQR ou as 20 trajet\'orias. Figs.~3--5 poderiam virar uma figura com pain\'eis (a)--(c).}
+    \caption{Portfolio value over the 2020 evaluation window for the classical (shades of red) and quantum (shades of blue) models with $D=2$, 6 and 11 neurons or qubits, trained with $B=8$. Lines show the mean of 20 runs and bands show $\pm1$ standard deviation; the initial capital is BRL~100,000. All curves share the same shape, determined by the trajectory of PRIO3, the dominant asset in 118 of the 120 runs, and they separate mainly at the end of the period, when PRIO3 appreciates sharply. The final means are 363.8 thousand BRL (quantum, $D=11$), 357.4 thousand (classical, $D=11$), 356.9 thousand (quantum, $D=6$), 350.2 thousand (classical, $D=6$), 330.1 thousand (quantum, $D=2$) and 299.7 thousand (classical, $D=2$); complete values are given in Table~\ref{tab:resultados}. At every width, the quantum mean is higher and the band narrower; the largest difference occurs at $D=2$. \newin{Because the final values are bimodal, the $\pm1$ s.d.\ bands summarize spread and should not be read as intervals.}}
     \label{fig:valor_cq_b8}
 \end{figure}
+\sam{Antes de afirmar ``band narrower'', corrigir a semente SPSA. Preferir mediana + IQR. Figs.~3--5 poderiam virar uma figura com pain\'eis.}
 
 \begin{figure}
     \centering
@@ -538,7 +617,7 @@ Within the original universe, mean entropy generally declines with increasing $D
 
 \subsection{Asset-universe robustness and asset identity}
 With PRIO3 included, both architectures overwhelmingly favor PRIO3 and often achieve large positive cumulative returns. Removing PRIO3 exposes a striking batch-size-associated change: at $D=6,B=8$, both policies mainly favor BBAS3; at $B=20$ and $B=50$, they mainly favor WEGE3. The reduced-universe mean cumulative return rises from roughly 10--15\% at $B=8$ to approximately 101--113\% at $B=20/50$. This supports sensitivity to the asset universe and training configuration, not an ability to predict the best future asset.
-\sam{\textbf{Precisa de dado.} Qual era o melhor ativo sem PRIO3 em 2017--2019? Se for BBAS3, \'e momentum de treino. Uma figura/tabela com o ranking dos ativos no treino e em 2020 resolve.} The reduced universe also changes the input/output dimensionality, so it is not a pure single-variable intervention. Figures~\ref{fig:valor_c6b8_prio}--\ref{fig:heatmap_q_noprio_b8_b20} show portfolio values and mean allocations without PRIO3: at $B=8$ both architectures concentrate on BBAS3 and end close to its buy-and-hold value (108.8 thousand), whereas at $B=20$ the quantum policy concentrates on WEGE3.
+\sam{\textbf{Precisa de dado.} Ranking dos ativos (sem PRIO3) em 2017--2019: se BBAS3 for o melhor do treino, \'e momentum.} The reduced universe also changes the input/output dimensionality, so it is not a pure single-variable intervention. Figures~\ref{fig:valor_c6b8_prio}--\ref{fig:heatmap_q_noprio_b8_b20} show portfolio values and mean allocations without PRIO3: at $B=8$ both architectures concentrate on BBAS3 and end close to its buy-and-hold value (108.8 thousand), whereas at $B=20$ the quantum policy concentrates on WEGE3.
 
 \begin{figure}
     \centering
@@ -576,8 +655,8 @@ With PRIO3 included, both architectures overwhelmingly favor PRIO3 and often ach
 \end{figure}
 
 \subsection{Financial performance, turnover, and risk}
-Quantum mean cumulative return exceeds classical mean return in all eight original-universe configurations, but these differences do not survive Holm correction over 11 return contrasts. In the reduced universe, the ordering varies with batch size. At original-universe $D=11,B=20$, quantum-minus-classical mean return is about +55 percentage points, with unadjusted paired $p\approx0.0083$ and adjusted $p\approx0.0914$. The quantum policy also has lower exported turnover (mean difference about $-0.0120$), with Holm-adjusted $p\approx0.0347$ across the 11 turnover comparisons. This is a configuration-specific effect and must not be generalized to quantum trading efficiency. Maximum drawdown and volatility do not show a uniform architecture advantage. Across the original universe, the higher quantum means arise because a few classical runs diversify and therefore miss part of the final PRIO3 rally; the quantum advantage in mean return is thus a consequence of stronger concentration on a favourable path rather than evidence of better asset selection. The only indication of value added by dynamic allocation is that some classical runs exceed the PRIO3 buy-and-hold value (maximum 435.7 thousand BRL at $D=6$, $B=20$).
-\sam{Investigar quais execu\c{c}\~oes superam o buy-and-hold de PRIO3 e como (rota\c{c}\~ao?).} Figures~\ref{fig:valor_cq_11b20} and~\ref{fig:valor_cq_6b20} show the two configurations with $B=20$ in which the classical mean is lowered by runs with partial or diversified allocations (10 and 8 of 20 classical runs, against none of the quantum runs).
+Quantum mean cumulative return exceeds classical mean return in all eight original-universe configurations, but these differences do not survive Holm correction over 11 return contrasts. In the reduced universe, the ordering varies with batch size. At original-universe $D=11,B=20$, quantum-minus-classical mean return is about +55 percentage points, with unadjusted paired $p\approx0.0083$ and adjusted $p\approx0.0914$. The quantum policy also has lower exported turnover (mean difference about $-0.0120$), with Holm-adjusted $p\approx0.0347$ across the 11 turnover comparisons. This is a configuration-specific effect and must not be generalized to quantum trading efficiency. Maximum drawdown and volatility do not show a uniform architecture advantage. \newin{Across the original universe, the higher quantum means arise because a few classical runs diversify and therefore miss part of the final PRIO3 rally; the quantum advantage in mean return is thus a consequence of stronger concentration on a favourable path rather than evidence of better asset selection. The only indication of value added by dynamic allocation is that some classical runs exceed the PRIO3 buy-and-hold value (maximum 435.7 thousand BRL at $D=6$, $B=20$).}
+\sam{Investigar quais execu\c{c}\~oes superam o buy-and-hold de PRIO3 e como.} Figures~\ref{fig:valor_cq_11b20} and~\ref{fig:valor_cq_6b20} show the two configurations with $B=20$ in which the classical mean is lowered by runs with partial or diversified allocations (10 and 8 of 20 classical runs, against none of the quantum runs).
 
 \begin{figure}
     \centering
@@ -594,33 +673,57 @@ Quantum mean cumulative return exceeds classical mean return in all eight origin
 \end{figure}
 
 \subsection{Sustained concentration and post-confirmation returns}
-Quantum runs more frequently meet the 20-day, 95\% same-asset concentration criterion in many configurations, but exact McNemar testing yields only limited unadjusted evidence, and event timing is heavily concentrated near the start of evaluation. A confirmation-day event study can be reconstructed for 388 runs with sufficient subsequent observations. These forward returns are descriptive and are interpreted jointly with the asset-specific buy-and-hold references.
-\sam{\textbf{Precisa de an\'alise.} Hoje n\~ao h\'a tabela nem figura para esta subse\c{c}\~ao. Ou incluir (Kaplan--Meier do tempo at\'e o evento + retornos p\'os-confirma\c{c}\~ao com IC), ou mover para o suplementar.}
+Quantum runs more frequently meet the 20-day, 95\% same-asset concentration criterion in many configurations, but exact McNemar testing yields only limited unadjusted evidence, and event timing is heavily concentrated near the start of evaluation. A confirmation-day event study can be reconstructed for 388 runs with sufficient subsequent observations. \oldin{Such forward returns should be presented as descriptive and interpreted jointly with asset-specific buy-and-hold baselines; event incidence and time-to-event should be analyzed separately, with non-events censored.} \newin{These forward returns are descriptive and are interpreted jointly with the asset-specific buy-and-hold references.}
+\sam{\textbf{Precisa de an\'alise.} Kaplan--Meier do tempo at\'e o evento + retornos p\'os-confirma\c{c}\~ao com IC, ou mover para o suplementar.}
+
+\begin{oldtxt}
+\section{Discussion: proposed structure}
+
+\subsection{RQ1: A temporal allocation signature rather than universal diversification}
+\textbf{Evidence.} Nine of 11 paired entropy-transition contrasts are Holm-significant, with positive quantum-minus-classical effects in all 11 configurations. In contrast, overall multi-asset frequency can be greater for classical policies.\\
+\textbf{Interpretation to test.} The quantum core may induce a sharper change in allocation geometry over the evaluation trajectory. This is an \emph{architecture-associated} temporal signature, not proof that the circuit is intrinsically better at diversification or faster to train.\\
+\textbf{Alternative mechanisms.} SPSA optimization, initialization, softmax saturation, input angle encoding, and the shared RL reward could all contribute. A parameter-matched classical baseline or alternative quantum gradient estimator would strengthen attribution.
+
+\subsection{RQ2: Hyperparameter sensitivity and near-vertex solutions}
+\textbf{Evidence.} Increasing latent dimension is associated with lower average entropy in both architectures. Batch size has strong effects on asset preference, especially in the reduced universe.\\
+\textbf{Interpretation to test.} Larger latent spaces and replay-batch differences may promote stable, nearly one-hot allocations. Distinguish representation capacity from optimizer behavior and compare distributions of per-run entropy, not only means.
+
+\subsection{RQ3: Robustness to asset-universe composition}
+\textbf{Evidence.} The original universe strongly favors PRIO3; in the reduced universe, $B=8$ favors BBAS3 and $B=20$ and $B=50$ favor WEGE3. The temporal entropy-transition signature persists across both universes.\\
+\textbf{Interpretation to test.} The shared architecture and training process may learn persistent asset identity preferences, while the quantum core modifies the temporal shape of the allocation trajectory.
+
+\subsection{RQ4: Economic usefulness of concentration transitions}
+\textbf{Evidence.} Persistent PRIO3 exposure coincides with high wealth accumulation; persistent BBAS3 exposure yields much lower performance. Quantum return superiority is not robust across configurations.\\
+\textbf{Interpretation to test.} Concentration amplifies the consequences of asset choice. Single-asset buy-and-hold references over the same dates and commission (Table~\ref{tab:resultados}) show that many runs end at the PRIO3 buy-and-hold value, which is consistent with static exposure rather than value added by dynamic allocation.
+
+\subsection{Threats to validity and scope of claims}
+The analysis is exploratory; all seeds share one historical market path, and the evaluation environment was also used for training-time validation. Matched seeds support paired comparisons but do not equate stochastic optimization streams. Quantum and classical cores differ in trainable parameters and differentiation method.
+\end{oldtxt}
 
 \section{Discussion}
 \label{sec:discussion}
-
+\begin{newtxt}
 \subsection{Both policies largely converge to the training-period winner (RQ3, RQ4)}
 The dominant pattern in our experiments is shared by both architectures: most runs place nearly all capital in a single asset, and in the original universe many end exactly at the PRIO3 buy-and-hold value. PRIO3 was the outlier of the training period, so this behaviour is consistent with a static, momentum-like exposure learned during training rather than with value added by dynamic allocation. Removing PRIO3 changes the outcome far more than replacing the core: at $B=8$ both policies converge to BBAS3 and end near its buy-and-hold value, whereas at $B=20$ and $B=50$ they converge to WEGE3. Concentration therefore amplifies the consequences of asset choice, and the asset chosen depends on the universe and on the training configuration, not on the core.
-\sam{Para fechar o argumento s\~ao necess\'arios os baselines ``momentum de treino'' e EI3 original, e o ranking dos ativos no per\'iodo de treino.}
 
 \subsection{A temporal allocation signature rather than universal diversification (RQ1)}
 Against this shared background, the most consistent architectural difference is temporal. The quantum policies show a larger early-to-late reduction in allocation entropy in all 11 matched contrasts, nine of which survive Holm correction, and the result is stable to two alternative window definitions. The classical policies, in contrast, are nearly concentrated from the start of the evaluation and often keep more meaningful multi-asset exposure on average. The signature is therefore one of \emph{timing}, not of greater diversification.
 
-Several mechanisms other than quantum computation could produce it. The quantum core is trained with SPSA, which also supplies the gradients of the shared upstream layers, whereas the classical policy uses exact backpropagation; noisier gradients act as a smaller effective learning rate and can change how quickly the policy settles on a vertex of the simplex. The bounded output of the circuit limits the magnitude of the logits and hence softmax saturation. The two cores also differ in parameter count, initialization and input encoding. Attributing the signature to the circuit would require three controls: a classical core with a bounded activation such as $\tanh$, a quantum core trained with exact gradients, and a quantum core with frozen random angles. If the frozen circuit reproduced the effect, it would stem from the encoding and output bound rather than from variational training.
+Several mechanisms other than quantum computation could produce it. The quantum core is trained with SPSA, which also supplies the gradients of the shared upstream layers, whereas the classical policy uses exact backpropagation; noisier gradients act as a smaller effective learning rate and can change how quickly the policy settles on a vertex of the simplex. The bounded output of the circuit limits the magnitude of the logits and hence softmax saturation. The two cores also differ in parameter count, initialization and input encoding. Attributing the signature to the circuit would require three controls: a classical core with a bounded activation such as $\tanh$, a quantum core trained with exact gradients, and a quantum core with frozen random angles.
 
 \subsection{Hyperparameter sensitivity and near-vertex solutions (RQ2)}
-Larger latent dimensions are associated with lower mean entropy in both architectures, and batch size has a strong effect on asset preference, especially without PRIO3. Because the design is not fully factorial and the effects are configuration-level associations, we do not separate representation capacity from optimizer behaviour; a balanced $D\times B$ design with an interaction model would be needed to do so.
+Larger latent dimensions are associated with lower mean entropy in both architectures, and batch size has a strong effect on asset preference, especially without PRIO3. Because the design is not fully factorial and the effects are configuration-level associations, we do not separate representation capacity from optimizer behaviour.
 
 \subsection{Threats to validity and scope of claims}
-The analysis is exploratory. All seeds share one historical market path, the evaluation environment was also used for training-time validation, and the evaluation begins immediately after the March 2020 crash. The entropy windows were chosen after inspecting the data. Matched seeds support paired comparisons but do not equate stochastic optimization streams, and the SPSA perturbation sequence may be shared across quantum runs, which could artificially reduce their run-to-run variability. Quantum and classical cores differ in trainable parameters, output range and differentiation method. The fully connected projections break the permutation invariance of EI3, so the policies may learn asset identity. The asset universe was fixed before the analysis but includes an asset that was an outlier in the training period. Finally, all circuits were simulated noiselessly, so the results say nothing about execution on quantum hardware.
+The analysis is exploratory. All seeds share one historical market path, the evaluation environment was also used for training-time validation, and the evaluation begins immediately after the March 2020 crash. The entropy windows were chosen after inspecting the data. Matched seeds support paired comparisons but do not equate stochastic optimization streams, and the SPSA perturbation sequence may be shared across quantum runs, which could artificially reduce their run-to-run variability. Quantum and classical cores differ in trainable parameters, output range and differentiation method. The fully connected projections break the permutation invariance of EI3, so the policies may learn asset identity. The asset universe includes an asset that was an outlier in the training period. Finally, all circuits were simulated noiselessly, so the results say nothing about execution on quantum hardware.
+\end{newtxt}
+\sam{Motivo: a Discuss\~ao original estava em formato de esqueleto (``proposed structure'', ``Interpretation to test''). Para fechar o argumento da primeira subse\c{c}\~ao faltam os baselines ``momentum de treino'' e EI3 original.}
 
 \section{Conclusion}
 \label{sec:conclusion}
-We compared a classical ReLU core and a data re-uploading circuit placed at the same position of an EI3-derived portfolio policy, over 22 configurations with 20 matched seeds each. The most consistent difference is temporal: the quantum policies show a larger early-to-late reduction in allocation entropy in all 11 matched contrasts, nine of them after Holm correction, whereas the classical policies often maintain more multi-asset exposure on average. Mean returns favour the quantum policies in the original universe without surviving multiplicity correction, and in both architectures most runs concentrate on a single asset whose identity depends on the asset universe and the batch size. These results characterize the tested architectures on one market path, with post hoc window definitions and different gradient estimators for the two policies; they do not establish quantum advantage. Future work should evaluate the policies on independent chronological periods with a separate validation set, train the quantum core with exact gradients, add bounded-activation and parameter-matched classical controls, and test the circuit on quantum hardware with finite shots.
+We compared a classical ReLU core and a data re-uploading circuit placed at the same position of an EI3-derived portfolio policy, over 22 configurations with 20 matched seeds each. The most consistent difference is temporal: the quantum policies show a larger early-to-late reduction in allocation entropy in all 11 matched contrasts, nine of them after Holm correction, whereas the classical policies often maintain more multi-asset exposure on average. Mean returns favour the quantum policies in the original universe without surviving multiplicity correction, and in both architectures most runs concentrate on a single asset whose identity depends on the asset universe and the batch size. These results characterize the tested architectures on one market path, with post hoc window definitions and different gradient estimators for the two policies; they do not establish quantum advantage. \newin{Future work should evaluate the policies on independent chronological periods with a separate validation set, train the quantum core with exact gradients, add bounded-activation and parameter-matched classical controls, and test the circuit on quantum hardware with finite shots.}
 
-\sam{As se\c{c}\~oes ``Recommended figures'' e ``Before submission'' eram notas internas e foram retiradas do manuscrito (texto preservado abaixo, dentro de \texttt{comment}). Mover para um \texttt{TODO.md} no reposit\'orio.}
-\begin{comment}
+\begin{oldtxt}
 \section{Recommended figures and supplementary analyses}
 \label{sec:figures}
 \begin{enumerate}
@@ -642,10 +745,13 @@ We compared a classical ReLU core and a data re-uploading circuit placed at the 
 
 \section*{Before submission}
 Confirm the installed RLPortfolio optimizer and checkpoint-selection procedure; resolve the 2020 validation/test overlap; add a risk-free benchmark; report effect-size confidence intervals; and document the exploratory nature of window selection. A further asset universe is not essential for a paper explicitly scoped to behavioral characterization, but independent chronological evaluation would materially strengthen external validity.
-
-\end{comment}
+\end{oldtxt}
+\begin{newtxt}
+(Se\c{c}\~oes removidas do manuscrito.)
+\end{newtxt}
+\sam{Eram notas internas; mover para um \texttt{TODO.md} no reposit\'orio.}
 
 \bibliography{ref,references}
-\sam{Remover chaves duplicadas entre \texttt{ref.bib} e \texttt{references.bib}; verificar IDs arXiv de Gurgul2026 e Scursulim2026.}
+\sam{OLD: dois comandos \texttt{\textbackslash bibliography} (ref e references), que natbib/revtex n\~ao aceita; NEW: um \'unico. Remover chaves duplicadas e verificar arXiv IDs de Gurgul2026 e Scursulim2026.}
 
 \end{document}
